@@ -18,3 +18,9 @@
 - response
 - out
 - session
+
+
+## include 
+- 조립식 프로그램이 시작됨
+- 여러개 파일을 나눠서 하나에 묶어서 처리하는 프로그램 설계를 위해 나온 것이 include임
+
