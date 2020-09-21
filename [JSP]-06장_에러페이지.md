@@ -6,3 +6,14 @@
 
 2. 종류별로 처리하기
 - web.xml 파일을 여러개 만들어서 오류코드(500, 404)별로 다르게 처리한다.
+- ```<welcome-file-list>```위에 작성한다.
+```xml
+<error-page>
+  	<error-code>404</error-code>
+  	<location>/jsp/error404.jsp</location> <!-- error404.jsp 파일은 미리 만들어둬야 한다. -->
+  </error-page>
+  <error-page>
+  	<error-code>500</error-code>
+  	<location>/jsp/error500.jsp</location> <!-- error500.jsp 파일은 미리 만들어둬야 한다. -->
+  </error-page>
+```
