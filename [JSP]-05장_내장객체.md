@@ -33,6 +33,12 @@
   - MVC나 spring에서 자주 사용하는 기법이다.
 
 ## application
+- ```getInitParameter()``` : web.xml을 읽을 경우 사용함
+
+- ```log()``` : 모든 서버에서 로그파일 기록
+
+- ```getRealPath()``` : 실제 톰캣이 읽어가는 경로명을 출력할 때 사용한다.
+  - 모든 그림파일이 여기에 존재하게 된다.
 
 ## session/cookie
 - cookie는 내장객체가 아님
