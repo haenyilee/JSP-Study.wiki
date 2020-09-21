@@ -16,7 +16,7 @@
 - ```getInitParameter()``` : web.xml에 등록된 내용을 읽어오기
   
   ```xml
-  <!-- xml에 저장되어 있는 내용 --> 
+  <!-- web.xml에 저장되어 있는 내용 --> 
   <context-param>
   	<param-name>driver</param-name>
   	<param-value>oracle.jdbc.driver.OracleDriver</param-value>
