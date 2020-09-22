@@ -16,7 +16,8 @@
 - 화면은 이동 : request를 사용할 수 있음
 - JSP만 가지고 짜는 Model1구조에서는 forward는 거의 사용하지 않음, MVC구조에서 사용한다.
 - 대소문자를 구분하니 주의하기
-
+- ```<Resource />````
+- 커넥션 풀 : 미리 Connection 객체를 만들어서 
 
 #### ```<jsp:sendRedirect>```
 - 화면 이동 , request가 초기화 된다.
