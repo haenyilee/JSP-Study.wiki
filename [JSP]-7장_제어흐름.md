@@ -15,6 +15,7 @@
 #### ```<jsp:forward>```
 - 화면은 이동 : request를 사용할 수 있음
 - JSP만 가지고 짜는 Model1구조에서는 forward는 거의 사용하지 않음, MVC구조에서 사용한다.
+- 대소문자를 구분하니 주의하기
 
 
 #### ```<jsp:sendRedirect>```
