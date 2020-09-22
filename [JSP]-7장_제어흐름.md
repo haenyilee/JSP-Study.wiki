@@ -16,7 +16,7 @@
 - 화면은 이동 : request를 사용할 수 있음
 - JSP만 가지고 짜는 Model1구조에서는 forward는 거의 사용하지 않음, MVC구조에서 사용한다.
 - 대소문자를 구분하니 주의하기
-- ```<Resource />````
+- ```<Resource />```
 - 커넥션 풀 : 미리 Connection 객체를 만들어서 
 
 #### ```<jsp:sendRedirect>```
@@ -29,4 +29,34 @@
 
 ## server.xml
 - 경로 : 
-- ```<Context>```뒤에 ```/```를 지우고 ```</Context>```를 추가한다
+- ```<Context>```뒤에 ``` / ```를 지우고 ```</Context>```를 추가한다
+- ```<Resource>```태그를 활용해서 DBCP을 작성한다.
+
+## 커넥션 풀이란?
+- DBCP = DataBase Connection Pool
+- 데이터베이스와 연결된 커넥션을 미리 만들어서 풀 속에 저장해 두고 있다가 <br>
+필요할 때에 커넥션을 풀에서 가져다 쓰고 다시 풀에 반환하는 기법
+- 커넥션을 생성하는데 드는 연결 시간이 소비되지 않는다.
+- 커넥션을 재사용하기 때문에 생성되는 커넥션 수가 많지 않다.
+- maxActive="10" : Connection의 총 갯수
+- maxIdle="10" : 현재 사용 중에 있는 Connection
+- maxWait="-1" : 10명이 동시에 사용할 Connection
+  - 10명이 동시에 사용할 때, 사용이 가능할때까지 기다리는 시간
+  - -1은 무한대 기다리라는 의미임
+
+```xml
+<Resource 
+           driverClassName="oracle.jdbc.driver.OracleDriver"
+           username="hr"
+           password="happy"
+           url="jdbc:oracle:thin:@211.238.142.181:1521:XE"
+           // 윗부분은 데이터베이스 정보임 : 오라클과의 연결을 시도하는 것임
+           auth="Container"
+           name="jdbc/oracle"
+           type="javax.sql.DataSource"
+           maxActive="10"
+           maxIdle="10"
+           maxWait="-1"
+/>
+```
+
