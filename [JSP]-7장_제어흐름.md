@@ -16,5 +16,11 @@
 - 화면은 이동 : request를 사용할 수 있음
 - JSP만 가지고 짜는 Model1구조에서는 forward는 거의 사용하지 않음, MVC구조에서 사용한다.
 
+
 #### ```<jsp:sendRedirect>```
 - 화면 이동 , request가 초기화 된다.
+
+## VO
+- JSP : 새로운 데이터형 만들기 , 여러 데이터를 모아서 관리 (Bean)
+- MyBatis : 데이터를 모아서 전송하는 것을 목적으로 함 (DTO)
+- Spring : 값을 저장하는 클래스 (~VO)
