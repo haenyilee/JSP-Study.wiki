@@ -43,6 +43,9 @@
 - maxWait="-1" : 10명이 동시에 사용할 Connection
   - 10명이 동시에 사용할 때, 사용이 가능할때까지 기다리는 시간
   - -1은 무한대 기다리라는 의미임
+- ConnectionPool을 활용하면 Connection 객체를 열때만 달라지게 된다
+  - 기존 : 직접 생성
+  - 변경 후 : 미리 만들어져 있기 때문에 만들어진 주소(name)만 얻어오면 된다. ==> jdbc/oracle
 
 ```xml
 <Resource 
