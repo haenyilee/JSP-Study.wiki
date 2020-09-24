@@ -268,3 +268,16 @@ buttom으로 처리한 뒤, 자바스크립트로 기능을 설정해야함
 ```jsp
 <a href="../main/main.jsp?mode=5" class="btn btn-xs btn-success">삭제</a>
 ```
+- 특정 글번호의 글만 삭제하도록 no추가
+```
+<a href="../main/main.jsp?mode=5&no=<%=vo.getNo() %>" class="btn btn-xs btn-success">삭제</a>
+```
+
+## delete.jsp
+- 특정 클번호 no받아오기
+```
+<%
+	String no = request.getParameter("no");
+
+%>
+```
