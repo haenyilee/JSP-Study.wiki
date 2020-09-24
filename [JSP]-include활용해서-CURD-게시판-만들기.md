@@ -307,7 +307,11 @@ buttom으로 처리한 뒤, 자바스크립트로 기능을 설정해야함
 
 
 # 수정하기 기능 추가
+(1) 사용자가 수정 원하는 글의 기존 데이터 받아오기
+(2) 사용자가 수정한 데이터 받아서 처리하기
+
 ## update.jsp 만들기
+
 ## detail.jsp의 수정하기 버튼과 연동하기
 
 ## main.jsp에 include하기
@@ -316,36 +320,76 @@ buttom으로 처리한 뒤, 자바스크립트로 기능을 설정해야함
 ## detail.jsp의 수정하기 버튼과 연동하기
 - mode6번과 update.jsp연동하기
 
-## UPDATE.JSP
+## update.jsp
 - detail.jsp에서 넘겨준 게시물 번호(no)값 받기
 - 다른 jsp에서 데이터를 보내면 항상 request를 통해서 값을 받아온다.
 - 오라클에서 게시물 번호에 해당되는 데이터 읽어온다.
 - 읽어온 데이터를 jsp가 받아서 화면에 출력해야 함
 
-## dao에서 수정하기 위한 데이터 읽기 시작하기
-
-## mapper를 보면 sql문장이 이미있음
-- id=boardDetailData를 사용하면 됨
+## dao에서 db데이터 읽기
+- mapper를 보면 필요한 sql문장이 이미 만들어져있음
+  - id=boardDetailData를 사용하면 됨
 
 ## update.jsp
 - DAO에서 받은 결과값 뿌리기
+  - detail.jsp와 똑같은 데이터를 받아둬야 함
 - 첨부파일 수정은 어려우니까 주석 걸어서 처리하지 않기
   - form태그에 enctype도 지워주기
 
-- no값 보내주기?
+- update_ok.jsp에 no값 보내주기
+```jsp
+<input type=hidden name=no value=<%=no %>>
+```
 
 ## update_ok.jsp만들기
 - 화면 출력 기능은 없고, 데이터 처리해주고 화면 이동해주는 기능만 있음
-- 수신받을 데이터 디코딩해주기
+- update.jsp에서 보내준 no 디코딩해주기
   - 전송할때는 인코딩해야함
+```
+request.setCharacterEncoding("utf-8");
+```
+- 사용자가 수정한 데이터 받아서 vo에 값 채우기
+```
+<%
+String name=request.getParameter("name");
+DataBoardVO vo=new DataBoardVO();
+vo.setName(name);
+%>
+```
 
-- 비밀번호 맞으면 처리, 틀리면 처리x
 
 ## mapper에서 sql문장 작성하기
-
+```
+<update id="boardUpdate" parameterType="DataBoardVO">
+    UPDATE databoard SET
+    name=#{name},
+    subject=#{subject},
+    content=#{content}
+    <include refid="where-no"/><!-- WHERE no=#{no} -->
+</update>
+```
 ## DAO에서 sql문장 실행하기
 #### boardUpdate
 - 비밀번호 일치 여부 체크하기
 
 ## update_ok.jsp
 - dao에서 비밀번호 확인한 결과 받아서 처리하기
+- 비밀번호 맞으면 처리해서 detail.jsp로 보내기, 틀리면 처리x
+```
+<%
+boolean bCheck=DataBoardDAO.boardUpdate(vo)
+     if(bCheck==true)
+     {
+    	 response.sendRedirect("../main/main.jsp?mode=3&no="+no);// detail로 이동 
+     }
+     else
+     {
+%>
+         <script>
+         alert("비밀번호가 틀립니다");
+         history.back();
+         </script>
+<%
+     }
+%>
+```
