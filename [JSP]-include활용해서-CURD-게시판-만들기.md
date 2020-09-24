@@ -311,14 +311,17 @@ buttom으로 처리한 뒤, 자바스크립트로 기능을 설정해야함
 (2) 사용자가 수정한 데이터 받아서 처리하기
 
 ## update.jsp 만들기
+- 모양만 잡기 
+
+## main.jsp에 update.jsp include하기
+- mode6번을 update.jsp와 연동하기
 
 ## detail.jsp의 수정하기 버튼과 연동하기
-
-## main.jsp에 include하기
-- mode6번은 update.jsp와 연동됨
-
-## detail.jsp의 수정하기 버튼과 연동하기
-- mode6번과 update.jsp연동하기
+- 수정하기 버튼이 클릭된 글의 no값 넘겨주기
+```
+<a href="../main/main.jsp?mode=6&no=<%=vo.getNo() %>" 
+class="btn btn-xs btn-primary">수정</a>       
+```
 
 ## update.jsp
 - detail.jsp에서 넘겨준 게시물 번호(no)값 받기
