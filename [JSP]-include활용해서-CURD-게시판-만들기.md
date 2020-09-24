@@ -310,3 +310,5 @@ buttom으로 처리한 뒤, 자바스크립트로 기능을 설정해야함
 ## update.jsp 만들기
 ## detail.jsp의 수정하기 버튼과 연동하기
 
+## main.jsp에 include하기
+- mode6번은 update.jsp와 연동됨
