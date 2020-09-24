@@ -232,7 +232,19 @@ DataBoardDAO.boardInsert(vo);
     - Get방식은 url뒤에 값을 노출하는 방식임
     - ```데이터를 받을 파일명?변수명=값``` 형식으로 넘겨준다
     - 값이 여러개라면 ```변수명=값&변수명=값&변수명=값```
+
+
+## find.jsp 생성하기
+- 모양만 잡기 (list.jsp와 비슷)
+
+## main.jsp에서 find.jsp페이지 include하기
+- mode 4번과 find.jsp가 연동됨
+
+## list.jsp에서 버튼 클릭 과정 처리
 - 찾기 버튼 클릭하면 자바스크립트로 처리하기
+  - var데이터형 주면 알아서 인식함
+- submit을 주게 되면 값이 입력 안되어도 검색이 가능하기 때문에 <br>
+buttom으로 처리한 뒤, 자바스크립트로 기능을 설정해야함
 ```
 <script type="text/javascript">
 function send()
@@ -249,32 +261,36 @@ function send()
 </script>
 ```
 
-## find.jsp 생성하기
-
-## main.jsp에서 find.jsp페이지 include
-
-## list.jsp에서 버튼 클릭 과정 처리
-- 자바 스크립트로 처리
-  - var데이터형 주면 알아서 인식함
-- submit을 주게 되면 값이 입력 안되어도 검색이 가능하기 때문에 <br>
-buttom으로 처리한 뒤, 자바스크립트로 기능을 설정해야함
-
 ## find.jsp에서 검색 기능 처리하기
 - 자바로 사용자 입력값 받아두기
+```
+<%
+     request.setCharacterEncoding("UTF-8");//utf-8
+     String fd=request.getParameter("fd");
+     String ss=request.getParameter("ss");
+     System.out.println("fd:"+fd);
+     System.out.println("ss:"+ss);
+%>
+```
 
 ## mapper에서 검색한 내용 가지고 오는 SQL문장 작성하기
+- ${} 와 #{}의 차이점은?
+  - ${} : 컬럼명, 테이블명
+  - #{} : 일반 데이터
 ```
 <select id="boardFindData" resultType="DataBoardVO" parameterType="hashmap">
 		SELECT no,subject,name,TO_CHAR(regdate,'YYYY-MM-DD') as dbday, hit
 		FROM databoard
-		WHERE ${fd} LIKE '%' ||#{ss}||'%'
+		WHERE ${fd} LIKE '%'||#{ss}||'%'
 </select>
+<select id="boardFindCount" resultType="int" parameterType="hashmap">
+		SELECT COUNT(*)
+		FROM databoard4
+		WHERE ${fd} LIKE '%'||#{ss}||'%'
+	</select>
 ```
 
 ## dao에서 sql문장 실행 후 결과값 받기
-- ${} 와 #{}의 차이점은?
-  - ${} : 컬럼명, 테이블명
-  - #{} : 일반 데이터
 - findcount, finddata
 
 ## find.jsp에서 dao에서 받아둔 결과값 출력하기
