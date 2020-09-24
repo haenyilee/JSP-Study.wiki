@@ -208,6 +208,8 @@ DataBoardDAO.boardInsert(vo);
 
 ## download.jsp만들기
 - list.jsp에서 제목클릭하면 detail.jsp로 넘어가고 거기서 파일 다운로드하는 기능임
+- 화면 출력 기능이 아니라 처리만 담당함
+
 
 
 # 6. 검색해서 찾는 기능 추가하기
@@ -235,8 +237,6 @@ buttom으로 처리한 뒤, 자바스크립트로 기능을 설정해야함
 - 자바로 사용자 입력값 받아두기
 
 ## mapper에서 검색한 내용 가지고 오는 SQL문장 작성하기
-
-## dao에서 sql문장 실행 후 결과값 받기
 ```
 <select id="boardFindData" resultType="DataBoardVO" parameterType="hashmap">
 		SELECT no,subject,name,TO_CHAR(regdate,'YYYY-MM-DD') as dbday, hit
@@ -244,6 +244,13 @@ buttom으로 처리한 뒤, 자바스크립트로 기능을 설정해야함
 		WHERE ${fd} LIKE '%' ||#{ss}||'%'
 </select>
 ```
+
+## dao에서 sql문장 실행 후 결과값 받기
 - ${} 와 #{}의 차이점은?
   - ${} : 컬럼명, 테이블명
   - #{} : 일반 데이터
+- findcount, finddata
+
+## find.jsp에서 dao에서 받아둔 결과값 출력하기
+- 자바에서 검색 결과값, 갯수 받기
+- 결과값이 0개일때와 그 외의 경우로 나눠서 코딩해야함
