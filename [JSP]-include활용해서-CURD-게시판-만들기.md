@@ -259,3 +259,12 @@ buttom으로 처리한 뒤, 자바스크립트로 기능을 설정해야함
 # 삭제 기능 추가하기 
 ## delete.jsp 추가
 - 모양만 잡기
+
+## main.jsp에 추가
+- mode5번에 delete.jsp 추가하기
+
+## detail.jsp에 추가
+- 삭제 버튼 누르면 넘어가는 링크가 delete.jsp가 되도록 추가하기
+```jsp
+<a href="../main/main.jsp?mode=5" class="btn btn-xs btn-success">삭제</a>
+```
