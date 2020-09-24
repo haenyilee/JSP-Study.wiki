@@ -20,7 +20,7 @@ INSERT INTO databoard7(no,name,subject,content,pwd,filename)
 VALUES(1,'홍길동','마이바티스 curd이용법','JSP include가 있는 경우 처리방법','1234',' ');COMMIT;
 ```
 
-## jsp만으로 만들게 되면?
+#### jsp만으로 만들게 되면?
 - 소규모 웹사이트 제작밖에 못하게됨
 - 이미 20년 지난 기법임
 - 요즘은 프레임워크를 활용하는 추세임
@@ -48,7 +48,7 @@ VALUES(1,'홍길동','마이바티스 curd이용법','JSP include가 있는 경�
   - XML에 저장되어 있는 데이터가 많으면 속도가 저하되기 때문에 분산해서 작성해야함
   - XML만 가지고 코딩하는 프레이워크였던 스트럿츠는 속도가 느려서 속도 빠른 스프링으로 전환되는 추세가 있었다.
 
-# (4) db.properties 제작하기
+## (4) db.properties 제작하기
 - db접근 정보 미리 작성해두고 재사용하기 위함이다.
 - ```변수=값```형식으로 이루어져 있음
 - 마이바티스나 스프링은 기본 디폴트 폴더가 src이기 때문에 이곳에 파일을 넣어주면 자동으로 인식할 수 있음
@@ -106,6 +106,7 @@ JAXB : 빅데이터, 데이터값을 자바에 채운다 , binding
 ## (8) main.jsp에서 화면 레이아웃 설정하기
 - nav.jsp 와 login.jsp를 제작하여 main.jsp에 include한다. 
 
+
 # 2. 글목록,페이지 분할 기능 만들기
 
 ## (1) mapper에서 저장된 게시글 불러오고, 페이지 나누는 sql문장 작성하기
@@ -125,44 +126,91 @@ JAXB : 빅데이터, 데이터값을 자바에 채운다 , binding
   - 최초 페이지의 경우 사용자 입력값이 없으니 디폴트 페이지 설정하기
   - mode 1일 경우, ```../board/list.jsp```로 이동
 
+# 3. 새글 작성하는 기능 추가하기
 
-# 새글 작성하는 insert.jsp만들기
+## (1) insert.jsp 제작하기
 - 파일 업로드는 프로토콜이 달라서 form태그에 enctype을 주어야 한다.
   - 프로토콜은 범용적인 약속,규약이다.
   - 파일 전송할 때는 20번 통로를 써야한다...등이 바로 프로토콜이다.
   - 하지만 번호를 외울 수는 없으니까 명칭을 다 준것임
+- 글 작성을 완료하면 바로 list.jsp로 넘어가면 안된다.
+  - 글작성 완료 버튼을 눌러야만 db에 데이터를 넘겨주도록 설정해야하기 때문에 ok.jsp가 필요하다.
+  - 이때, form태그를 사용한다.
+```
+<form method="post" action="../board/insert_ok.jsp" enctype="multipart/form-data">
+```
 
-# 글 작성하면 디비에 데이터 넘어가는 insert_ok.jsp만들기
-- 글작성 완료하면 글목록으로 돌아가야함 : list.jsp로 화면 전환
+## (2) insert_ok.jsp 만들기
+- 글작성 완료하면 글목록으로 돌아가야한다 : list.jsp(mode=1)로 화면 전환
+  - 이때 사용하는 게 sendredirect다.
+
+- 글을 추가할때 파일 형식은 따로 처리해줘야 한다
 - 파일 업로드 규칙 및 경로 작성하기
-- new defaultfilrenamepolicy는 같은 파일명잉ㄹ 시, 뒤에 (1),(2)로  이름 바꿔서 업로드 해주는 기능
+- new defaultfilrenamepolicy는 같은 파일명이 업로드될 시, <br>
+뒤에 1,2.. 등의 숫자를 추가하여 이름 바꿔서 업로드 가능하도록 해주는 기능을 가지고 있다.
 
-# 작성한 내용이 디비에 쌓이도록 mapper파일에 sql문장 추가하기
-- 받을 값이 없으면 resulttype필요없음
+## (3) 작성한 내용이 디비에 쌓이도록 mapper파일에 sql문장 추가하기
+- 받을 값이 없으면 resulttype필요없다
 
-# sql문장을 실행하도록 dao에 내용 추가하기
-- 받을 값이 없으니까 void 작성하기
-- 오토커밋 안되니까 오토커밋 설정하거나 session.commit()추가하기 : 여러개일때 사용하기
-- 오토커밋 설정법 : ssf.session(true)
-- insert , update , delete는 데이터가 변경되는거니까 반드시 커밋 날려야함
+- Element : selectKey
+  - Content Model : (include | trim | where | set | foreach | choose | if | bind)*
+```
+<insert id="boardInsert" parameterType="DataBoardVO">
+    <!-- Sequence 
+         SELECT NVL(MAX(no)+1,1) FROM databoard을 먼저 수행한 후에
+                 결과값을 no에 받아서 
+         INSERT 문장에 추가
+    -->
+    <selectKey keyProperty="no" resultType="int" order="BEFORE">
+      SELECT NVL(MAX(no)+1,1) FROM databoard4
+    </selectKey>
+    INSERT INTO databoard4 VALUES(
+      #{no},
+      #{name},
+      #{subject},
+      #{content},
+      #{pwd},
+      SYSDATE,
+      0,
+      #{filename},
+      #{filesize}
+    )
+</insert>
+```
+
+## (3) sql문장을 실행하도록 dao에 내용 추가하기
+- 작성한 데이터를 넘겨줄 뿐 받아올 값이 없으니까 void이다.
+- 오토커밋 안되니까 오토커밋 설정하거나 session.commit()추가해야한다 
+  - session.commit : 각 문장마다 커밋을 따로 날려줄 때 사용한다.
+  - ssf.session(true) : 오토커밋을 설정할 때 사용한다.
+- insert , update , delete는 데이터가 변경되는거니까 반드시 커밋을 날려줘야한다.
 
 
-# insert_ok.jsp에서 dao호출하기 
+## (4) insert_ok.jsp에서 boardInsert dao호출하기 
+```
+//데이터베이스 연결하기 : dao호출해서 insert요청하는데 sql문장은 mapper에 있다.
+DataBoardDAO.boardInsert(vo);
+```
+## (5) main.jsp에 include하기
+- mode=2일때 insert.jsp로 화면이 넘어가도록 설정한다.
 
-# mapper에서 내용 보기 sql문장 작성하기
+# 4. 내용 보기 기능 추가
+
+## mapper에서 내용 보기 sql문장 작성하기
 - 조회수 증가시키는 문장 작성
 - 실제 데이터 읽는 문장 작성
 - 중복된문장 있는 경우 재사용하는 문장 작성
 
 # (중간부분 날라감)
 
+# 5. 다운로드 기능 추가
+## detail.jsp에서 파일 다운로드 기능 추가
 
-# detail.jsp에서 파일 다운로드 기능 추가
-
-# download.jsp만들기
+## download.jsp만들기
 - list.jsp에서 제목클릭하면 detail.jsp로 넘어가고 거기서 파일 다운로드하는 기능임
 
-# 검색해서 찾는 기능 추가하기
+
+# 6. 검색해서 찾는 기능 추가하기
 - 페이지는 나누지 않음
 
 ## list.jsp에서 찾기 기능 추가
