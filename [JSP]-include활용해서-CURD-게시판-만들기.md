@@ -314,4 +314,15 @@ buttom으로 처리한 뒤, 자바스크립트로 기능을 설정해야함
 - mode6번은 update.jsp와 연동됨
 
 ## detail.jsp의 수정하기 버튼과 연동하기
-- mode6번과 update연동하기
+- mode6번과 update.jsp연동하기
+
+## UPDATE.JSP
+- detail.jsp에서 넘겨준 게시물 번호(no)값 받기
+- 다른 jsp에서 데이터를 보내면 항상 request를 통해서 값을 받아온다.
+- 오라클에서 게시물 번호에 해당되는 데이터 읽어온다.
+- 읽어온 데이터를 jsp가 받아서 화면에 출력해야 함
+
+## dao에서 수정하기 위한 데이터 읽기 시작하기
+
+## mapper를 보면 sql문장이 이미있음
+- id=boardDetailData를 사용하면 됨
