@@ -107,6 +107,8 @@ JAXB : 빅데이터, 데이터값을 자바에 채운다 , binding
 - nav.jsp 와 login.jsp를 제작하여 main.jsp에 include한다. 
 
 
+
+
 # 2. 글목록,페이지 분할 기능 만들기
 
 ## (1) mapper에서 저장된 게시글 불러오고, 페이지 나누는 sql문장 작성하기
@@ -125,6 +127,10 @@ JAXB : 빅데이터, 데이터값을 자바에 채운다 , binding
 - 자바 부분 코딩 : 사용자가 요청한 mode값을 받아서 해당 화면을 띄워준다
   - 최초 페이지의 경우 사용자 입력값이 없으니 디폴트 페이지 설정하기
   - mode 1일 경우, ```../board/list.jsp```로 이동
+
+
+
+
 
 # 3. 새글 작성하는 기능 추가하기
 
@@ -194,14 +200,18 @@ DataBoardDAO.boardInsert(vo);
 ## (5) main.jsp에 include하기
 - mode=2일때 insert.jsp로 화면이 넘어가도록 설정한다.
 
+
+
 # 4. 내용 보기 기능 추가
 
 ## mapper에서 내용 보기 sql문장 작성하기
 - 조회수 증가시키는 문장 작성
 - 실제 데이터 읽는 문장 작성
-- 중복된문장 있는 경우 재사용하는 문장 작성
+- 중복된문장 있는 경우 재사용하는 문장 작성하면 된다.
 
 # (중간부분 날라감)
+
+
 
 # 5. 다운로드 기능 추가
 ## detail.jsp에서 파일 다운로드 기능 추가
@@ -216,12 +226,28 @@ DataBoardDAO.boardInsert(vo);
 - 페이지는 나누지 않음
 
 ## list.jsp에서 찾기 기능 추가
-- form태그 주기
+- 검색하는 부분에 form태그 주기
 - post방식이니까 ```input type=hidden```으로 주기
     - post방식은 내부 네트워크를 이용해서 숨겨서 전송하는 방식임
     - Get방식은 url뒤에 값을 노출하는 방식임
     - ```데이터를 받을 파일명?변수명=값``` 형식으로 넘겨준다
     - 값이 여러개라면 ```변수명=값&변수명=값&변수명=값```
+- 찾기 버튼 클릭하면 자바스크립트로 처리하기
+```
+<script type="text/javascript">
+function send()
+{
+	var f=document.frm;
+	if(f.ss.value=="")
+	{
+		f.ss.focus();
+		return;
+	}
+	f.submit();
+		
+}
+</script>
+```
 
 ## find.jsp 생성하기
 
