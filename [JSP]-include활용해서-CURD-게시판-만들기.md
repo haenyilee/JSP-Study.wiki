@@ -184,7 +184,7 @@ JAXB : 빅데이터, 데이터값을 자바에 채운다 , binding
 </insert>
 ```
 
-## (3) sql문장을 실행하도록 dao에 내용 추가하기
+## (4) sql문장을 실행하도록 dao에 내용 추가하기
 - 작성한 데이터를 넘겨줄 뿐 받아올 값이 없으니까 void이다.
 - 오토커밋 안되니까 오토커밋 설정하거나 session.commit()추가해야한다 
   - session.commit : 각 문장마다 커밋을 따로 날려줄 때 사용한다.
@@ -192,12 +192,12 @@ JAXB : 빅데이터, 데이터값을 자바에 채운다 , binding
 - insert , update , delete는 데이터가 변경되는거니까 반드시 커밋을 날려줘야한다.
 
 
-## (4) insert_ok.jsp에서 boardInsert dao호출하기 
+## (5) insert_ok.jsp에서 boardInsert dao호출하기 
 ```
 //데이터베이스 연결하기 : dao호출해서 insert요청하는데 sql문장은 mapper에 있다.
 DataBoardDAO.boardInsert(vo);
 ```
-## (5) main.jsp에 include하기
+## (6) main.jsp에 include하기
 - mode=2일때 insert.jsp로 화면이 넘어가도록 설정한다.
 
 
@@ -214,9 +214,9 @@ DataBoardDAO.boardInsert(vo);
 
 
 # 5. 다운로드 기능 추가
-## detail.jsp에서 파일 다운로드 기능 추가
+## (1) detail.jsp에서 파일 다운로드 기능 추가
 
-## download.jsp만들기
+## (2) download.jsp만들기
 - list.jsp에서 제목클릭하면 detail.jsp로 넘어가고 거기서 파일 다운로드하는 기능임
 - 화면 출력 기능이 아니라 처리만 담당함
 
@@ -225,7 +225,7 @@ DataBoardDAO.boardInsert(vo);
 # 6. 검색해서 찾는 기능 추가하기
 - 페이지는 나누지 않음
 
-## list.jsp에서 찾기 기능 추가
+## (1) list.jsp에서 찾기 기능 추가
 - 검색하는 부분에 form태그 주기
 - post방식이니까 ```input type=hidden```으로 주기
     - post방식은 내부 네트워크를 이용해서 숨겨서 전송하는 방식임
@@ -233,14 +233,13 @@ DataBoardDAO.boardInsert(vo);
     - ```데이터를 받을 파일명?변수명=값``` 형식으로 넘겨준다
     - 값이 여러개라면 ```변수명=값&변수명=값&변수명=값```
 
-
-## find.jsp 생성하기
+## (2) find.jsp 생성하기
 - 모양만 잡기 (list.jsp와 비슷)
 
-## main.jsp에서 find.jsp페이지 include하기
+## (3) main.jsp에서 find.jsp페이지 include하기
 - mode 4번과 find.jsp가 연동됨
 
-## list.jsp에서 버튼 클릭 과정 처리
+## (4) list.jsp에서 버튼 클릭 과정 처리
 - 찾기 버튼 클릭하면 자바스크립트로 처리하기
   - var데이터형 주면 알아서 인식함
 - submit을 주게 되면 값이 입력 안되어도 검색이 가능하기 때문에 <br>
@@ -261,7 +260,7 @@ function send()
 </script>
 ```
 
-## find.jsp에서 검색 기능 처리하기
+## (5) find.jsp에서 검색 기능 처리하기
 - 자바로 사용자 입력값 받아두기
 ```
 <%
@@ -273,7 +272,7 @@ function send()
 %>
 ```
 
-## mapper에서 검색한 내용 가지고 오는 SQL문장 작성하기
+## (6) mapper에서 검색한 내용 가지고 오는 SQL문장 작성하기
 - ${} 와 #{}의 차이점은?
   - ${} : 컬럼명, 테이블명
   - #{} : 일반 데이터
@@ -290,10 +289,10 @@ function send()
 	</select>
 ```
 
-## dao에서 sql문장 실행 후 결과값 받기
+## (7) dao에서 sql문장 실행 후 결과값 받기
 - findcount, finddata
 
-## find.jsp에서 dao에서 받아둔 결과값 출력하기
+## (8) find.jsp에서 dao에서 받아둔 결과값 출력하기
 - 자바에서 검색 결과값, 갯수 받기
 - 결과값이 0개일때와 그 외의 경우로 나눠서 코딩해야함
 
