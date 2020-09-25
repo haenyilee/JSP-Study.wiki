@@ -1,4 +1,4 @@
-## request
+## request : 사용자가 보내준 데이터를 받는 경우 
 
 - ```getParameter()``` : 단일 값을 받을 경우 사용함
 
@@ -7,7 +7,7 @@
 
 - ```setCharacterEncoding()``` : 디코딩할 경우 주로 사용함
 
-## response
+## response : 서버에서 화면 이동할 때 
 - ```setHeader()``` 
   - 실제 데이터를 보내기 전에 전송하는 데이터를 Header라고 한다.
   - header에는 IP나 Method방식이 담긴다.
@@ -40,5 +40,13 @@
 - ```getRealPath()``` : 실제 톰캣이 읽어가는 경로명을 출력할 때 사용한다.
   - 모든 그림파일이 여기에 존재하게 된다.
 
-## session/cookie
+
+
+## session VS cookie
 - cookie는 내장객체가 아님
+- 로그인 , 장바구니 , 예매하기
+
+
+
+
+## config , page , exception
