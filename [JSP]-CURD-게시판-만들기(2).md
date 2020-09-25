@@ -90,11 +90,13 @@ data-board-mapper와 구분된다
 
 ## DAO 작성하기
 - selectOne은 {}이 한 개일때????
-_ **********8 왜 selectOne을 쓰지? ***************
+_ ********** 왜 selectOne을 쓰지? ***************
 
 ## detail.jsp 받은 값 출력하기
 (1) Java
 
 (2) HTML
 - 공백주는 법 : ```&lt;``` 작성하기
+- 동영상 실행하는 태그 : ```<embed>``` , ```<iframe>```
+- 줄거리 출력하는 태그 : ```<pre style="white-space: pre-wrap;background-color:white;border:none">```
 
