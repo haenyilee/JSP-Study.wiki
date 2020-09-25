@@ -16,7 +16,7 @@ Controller역할을 수행한다고 볼 수 있다.
 ## MovieVO만들기
 
 ## MovieDAO만들기
-- static block을 주는 이유 : 자동 초기화가 될 수 있기 위하여
+- static block을 주는 이유 : 자동 초기화가 될 수 있게 하기 위함이다.
 - xml에 주석이 한글로 되어 있기 때문에 2바이트씩 읽어올 수 있는 Reader로 읽어와야한다.
 - config.xml먼저 읽고 파싱을 한다.
   - Config.xml에 movie-mapper.xml은 꼭 등록되어 있어야<br>
