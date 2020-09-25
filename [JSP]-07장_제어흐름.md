@@ -4,10 +4,11 @@
 
 
 #### ```<jsp:include>``` : jsp파일 여러개를 묶어서 한 화면으로 만들어준다
-- include : jsp안에 다른 jsp를 원하는 위치에다가 출력해줄때 쓰는 형식이다.
+- include : jsp안에 다른 jsp를 첨부해서, 원하는 위치에 출력할때 쓰는 형식이다.
 - spring에서도 사용하는 기능이다.
 - 여러개의 jsp가 모여있는데 어떤 jsp든 상관없이 request를 공유할 수 있다.
-- main.jsp로 보내야 request가 항상 공유된다?
+- 전송 : 전체 include된 파일 전체를 가지고 있는 JSP전송해야 request가 항상 공유된다.
+
 - <jsp:include> : jsp마다 따로 실행한 다음에 html만 묶어주는 역할 수행
 - <%@include%> : jsp를 미리 묶어서 합쳐진 jsp를 컴파일 하는 것
   - 단점 : 변수가 동일하면 error를 발생시킨다. 
@@ -63,3 +64,10 @@
 />
 ```
 
+##
+- - 웹프로그램은 항상 오라클 연결해서 데이터를 가지고 온ㄷ
+- 방식 : JDBC , DBCP , ORM(MyBatis)
+
+#### ORM
+- Connection
+- PreparedStatement , Resultset
