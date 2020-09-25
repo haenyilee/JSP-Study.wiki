@@ -65,9 +65,11 @@
 ```
 
 ##
-- - 웹프로그램은 항상 오라클 연결해서 데이터를 가지고 온ㄷ
+- - 웹프로그램은 항상 오라클 연결해서 데이터를 가지고 온다
 - 방식 : JDBC , DBCP , ORM(MyBatis)
 
+
 #### ORM
+- 마이바티스와 하이버네이트같은 프레임워크를 ORM이라고 한다.
 - Connection
 - PreparedStatement , Resultset
