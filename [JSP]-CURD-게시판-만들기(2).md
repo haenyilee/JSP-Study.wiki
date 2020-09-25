@@ -102,4 +102,65 @@ _ ********** 왜 selectOne을 쓰지? ***************
 
 #
 ## table 생성하기
-- <jsp:~> 액션태그
+```
+CREATE TABLE movie_board4(
+     no NUMBER,
+     name VARCHAR2(34) CONSTRAINT mb4_name_nn NOT NULL,
+     subject VARCHAR2(1000) CONSTRAINT mb4_subject_nn NOT NULL,
+     content CLOB CONSTRAINT mb4_content_nn NOT NULL,
+     pwd VARCHAR2(10) CONSTRAINT mb4_pwd_nn NOT NULL,
+     regdate DATE DEFAULT SYSDATE,
+     hit NUMBER DEFAULT 0,
+     CONSTRAINT mb4_no_pk PRIMARY KEY(no)
+);
+CREATE SEQUENCE mb4_no_seq
+    START WITH 1
+    INCREMENT BY 1
+    NOCYCLE
+    NOCACHE;
+    
+INSERT INTO movie_board5 VALUES (
+    mb4_no_seq.nextval,
+    '홍길동','8장','8장','1234',SYSDATE,0
+);
+INSERT INTO movie_board4 VALUES (
+    mb4_no_seq.nextval,
+    '홍길동','8장','8장','1234',SYSDATE,0
+);
+INSERT INTO movie_board4 VALUES (
+    mb4_no_seq.nextval,
+    '홍길동','8장','8장','1234',SYSDATE,0
+);
+INSERT INTO movie_board4 VALUES (
+    mb4_no_seq.nextval,
+    '홍길동','8장','8장','1234',SYSDATE,0
+);
+INSERT INTO movie_board4 VALUES (
+    mb4_no_seq.nextval,
+    '홍길동','8장','8장','1234',SYSDATE,0
+);
+INSERT INTO movie_board4 VALUES (
+    mb4_no_seq.nextval,
+    '홍길동','8장','8장','1234',SYSDATE,0
+);
+INSERT INTO movie_board4 VALUES (
+    mb4_no_seq.nextval,
+    '홍길동','8장','8장','1234',SYSDATE,0
+);
+INSERT INTO movie_board4 VALUES (
+    mb4_no_seq.nextval,
+    '홍길동','8장','8장','1234',SYSDATE,0
+);
+COMMIT;
+```
+
+## BoardVO 제작
+- 목적 :  필요한 데이터 여러개를 모아서 한 번에 브라우저로 보내기 위해 직접 제작한다.
+- ~Bean , ~DTO, ~VO 라는 이름으로 쓰인다.
+
+## BoardDAO 제작
+- date는 java.utill의 메서드임
+- sql 컬럼명과 vo의 변수명이 불일치하면 마이바티스가 둘을 매칭하지 못해서 꼭 같게 설정해줘야함
+
+## mapper 제작하기
+- 
