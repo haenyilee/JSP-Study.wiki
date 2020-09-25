@@ -170,3 +170,7 @@ COMMIT;
 
 ## VO에 dbday 변수 추가하기
 - 날짜를 simple-date 형식으로 변경하기 위함임
+
+## board-mapper에 SQL문장 작성하기
+
+## DAO 작성
