@@ -100,7 +100,7 @@ _ ********** 왜 selectOne을 쓰지? ***************
 - 동영상 실행하는 태그 : ```<embed>``` , ```<iframe>```
 - 줄거리 출력하는 태그 : ```<pre style="white-space: pre-wrap;background-color:white;border:none">```
 
-# 게시판 만들기
+# 자유게시판 만들기
 ## table 생성하기
 ```
 CREATE TABLE movie_board4(
@@ -165,4 +165,8 @@ COMMIT;
 ## mapper 제작하기
 - 
 
-# 
+## [freeboard] - list.jsp만들기
+## [main] - main.jsp , nav.jsp와 연결시키기
+
+## VO에 dbday 변수 추가하기
+- 날짜를 simple-date 형식으로 변경하기 위함임
