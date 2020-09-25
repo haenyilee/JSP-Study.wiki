@@ -100,7 +100,7 @@ _ ********** 왜 selectOne을 쓰지? ***************
 - 동영상 실행하는 태그 : ```<embed>``` , ```<iframe>```
 - 줄거리 출력하는 태그 : ```<pre style="white-space: pre-wrap;background-color:white;border:none">```
 
-#
+# 게시판 만들기
 ## table 생성하기
 ```
 CREATE TABLE movie_board4(
@@ -164,3 +164,5 @@ COMMIT;
 
 ## mapper 제작하기
 - 
+
+# 
