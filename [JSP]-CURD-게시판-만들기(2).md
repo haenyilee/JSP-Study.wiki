@@ -100,3 +100,6 @@ _ ********** 왜 selectOne을 쓰지? ***************
 - 동영상 실행하는 태그 : ```<embed>``` , ```<iframe>```
 - 줄거리 출력하는 태그 : ```<pre style="white-space: pre-wrap;background-color:white;border:none">```
 
+#
+## table 생성하기
+- <jsp:~> 액션태그
