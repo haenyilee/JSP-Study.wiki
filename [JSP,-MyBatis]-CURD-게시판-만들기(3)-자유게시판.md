@@ -380,6 +380,39 @@ try
 <form method="post" action="../freeboard/update_ok.jsp">
 ```
 
+
+## update_ok.jsp 만들기
+- import
+```jsp
+<% page import="com.sist.dao.*"%>
+```
+
+- 한글변환해서 값 받기
+```jsp
+<%
+	request.setCharacterEncoding("utf-8");
+%>
+```
+
+- 메모리 할당하기
+```JSP
+<jsp:useBean id="vo" class="com.sist.dao.BoardVO">
+</jsp:useBean>
+```
+
+- vo가 가지고 있는 setXxx()메서드에 모든 값을 채우기
+```jsp
+<jsp:setProperty name="vo" property="*"/>
+```
+
+- BoardDAO에 vo를 전송하기
+
+- 수정 완료되면 detail.jsp로 이동하기
+```jsp
+
+```
+
+
 # 자유게시판 삭제하기
 
 ## detail.jsp에 삭제 버튼 만들기
