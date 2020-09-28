@@ -228,11 +228,15 @@ int curpage=Integer.parseInt(strPage);
 
 (2) HTML
 
+# 새글 insert
 
 ## list.jsp에서 새글 추가 버튼 만들기
+- 클릭하면 mode 10번인 insert.jsp로 넘어가야 한다.
 ```html
 <a href="../main/main.jsp?mode=10" class="btn btn-sm btn-primary">새글</a>
 ```
+
+
 ## main.jsp에 mode10번 include하기
 ```jsp
 <%
@@ -321,3 +325,88 @@ public static void freeBoardInsert(BoardVO vo)
 response.sendRedirect("../main/main.jsp?mode=9");
 %>
 ```
+
+
+# 상세보기
+
+## list.jsp 에서 제목 클릭하면 detail.jsp로 넘어가게 만들기
+- <a> 태그 사용하기
+- mode11을 detail.jsp로 설정
+- no값도 반드시 넘겨줘야함 : 사용자가 클릭한 게시글이 뭔지 no로 넘겨줘야 함
+```jsp
+<td class="text-left" width=45%>
+<a href="../main/main.jsp?mode=11&no=<%=vo.getNo()%>"><%=vo.getSubject() %></a>
+</td>
+```
+
+## main.jsp에서 detail.jsp include하기
+```jsp
+case 11:
+  jsp="../freeboard/detail.jsp";
+  break;
+```
+
+## detail.jsp만들기
+- board/detail.jsp와 동일하지만, 파일 첨부 기능만 지워주기
+- 이 부분에 들어갈 내용은 board-mapper.xml에서 SQL문장을 작성해서 DAO에서 값을 가지고 와야 한다.
+
+
+## board-mapper.xml에서 쿼리문장 작성하기
+(1) 조회수 증가시키기
+- parameterType : 게시물의 번호를 대입해줄 것이므로 int라고 작성한다.
+```xml
+<update id="freeBoardHitIncrement" parameterType="int">
+ 		UPDATE movie_board SET 
+ 		hit=hit+1
+ 		WHERE no=#{no} 
+</update>
+```
+
+(2) 게시글 내용 데이터 읽기
+```xml
+<select id="freeBoardDetailData" resultType="com.sist.dao.BoardVO" parameterType="int">
+ 		SELECT no,name,subject,content,TO_CHAR(regdate,'YYYY-MM-DD') as dbday,hit
+ 		FROM movie_board4
+ 		WHERE no=#{no}
+</select>
+```
+
+## DAO작성하기
+- 반환타입 작성하기
+```JAVA
+public static BoardVO freeBoardDetailData(int no)
+{
+	BoardVO vo = new BoardVO();
+	return vo;
+}
+```
+
+- 조회수 증가시키기
+```java
+session.update("freeBoardHitIncrement",no);
+```
+
+- 게시글 상세 데이터 받기
+```java
+vo=session.selectOne("freeBoardDetailData",no);
+```
+
+
+## detail.jsp에서 화면에 출력하기
+(1) Java
+
+(2) HTML
+
+
+
+## detail.jsp에 수정,삭제,목록 버튼 만들기
+```jsp
+<tr>
+     <td colspan="4" class="text-right">
+           <a href="../main/main.jsp?mode=12&no=<%=vo.getNo() %>" class="btn btn-xs btn-primary">수정</a>
+           <a href="../main/main.jsp?mode=13&no=<%=vo.getNo() %>" class="btn btn-xs btn-success">삭제</a>
+           <a href="../main/main.jsp?mode=9" class="btn btn-xs btn-danger">목록</a>
+     </td>
+</tr>
+```
+
