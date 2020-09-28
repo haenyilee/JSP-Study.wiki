@@ -296,7 +296,18 @@ vo=session.selectOne("freeBoardDetailData",no);
 
 ## detail.jsp에서 화면에 출력하기
 (1) Java
-- 첨부파일 내용 빼고 기존 detial.jsp와 동일
+- list.jsp → main.jsp를 통해 전송된 no값 받기
+```jsp
+<%
+String no=request.getParameter("no");
+%>
+```
+- no값에 해당하는 vo 데이터 받아오기
+```jsp
+<%
+BoardVO vo=BoardDAO.freeBoardDetailData(Integer.parseInt(no));
+%>
+```
 
 (2) HTML
 - 첨부파일 내용 빼고 기존 detial.jsp와 동일
@@ -308,7 +319,7 @@ vo=session.selectOne("freeBoardDetailData",no);
 
 
 # 자유게시판 수정하기
-
+- update.jsp : mode=12
 ## detail.jsp에 수정 버튼 만들기
 ```jsp
 <a href="../main/main.jsp?mode=12&no=<%=vo.getNo() %>" class="btn btn-xs btn-primary">수정</a>
@@ -324,6 +335,49 @@ switch(index)
    break;
 }
 %>
+```
+
+## board-mapper에서 쿼리문장 작성하기
+- 수정할 게시글 내용 불러오는 쿼리문장은 필요 없음
+  - freeBoardDetailData와 동일하기 때문에 재사용이 가능하기 때문이다.
+
+## BoardDAO 작성하기
+- board-mapper.xml에 이미 만들어진 SQL문장이 있는 경우 재사용이 가능하다.
+- freeBoardUpdateData 만들기
+```java
+//<select id="freeBoardDetailData" resultType="com.sist.dao.BoardVO" parameterType="int">
+	public static BoardVO freeBoardUpdateData(int no)
+	{
+		BoardVO vo = new BoardVO();
+		SqlSession session=null;
+		return vo;
+	}
+```
+- 쿼리문장 돌려서 나온 결과값 vo에 받기
+```java
+try
+{	session=ssf.openSession(true);
+	vo= session.selectOne("freeBoardDetailData",no);
+} catch (Exception e) {
+	e.printStackTrace();
+} finally {
+	if(session!=null)
+		session.close();
+}
+```
+## update.jsp에서 결과값 받아서 화면에 출력하기
+(1) Java
+```jsp
+<%
+	String no=request.getParameter("no");
+	BoardVO vo= BoardDAO.freeBoardDetailData(Integer.parseInt(no));
+%>
+```
+(2) HTML
+- 기존 update.jsp 파일 내용과 유사하기 때문에 거의 복붙!
+- submit action 태그 경로 수정하기
+```jsp
+<form method="post" action="../freeboard/update_ok.jsp">
 ```
 
 # 자유게시판 삭제하기
