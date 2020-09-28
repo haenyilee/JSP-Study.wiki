@@ -39,6 +39,7 @@ data-board-mapper와 구분된다
  
 
 
+
 # 영화 목록 출력하기
 
 ## mapper에서 SQL문장 작성하기
@@ -74,7 +75,8 @@ data-board-mapper와 구분된다
   - cateno가 0이면 전체 보여주기
 
 
-# 상세보기 출력하기
+
+# 영화 상세보기 출력하기
 ## detail.jsp 생성
 - 모양만 잡기
 
@@ -89,8 +91,8 @@ data-board-mapper와 구분된다
 - parameteType에는 SQL문장에서 #|${}에 들어갈 데이터의 데이터 type을 작성한다.
 
 ## DAO 작성하기
-- selectOne은 {}이 한 개일때????
-_ ********** 왜 selectOne을 쓰지? ***************
+- selectOne은 {}안의 매퍼 문장이 row한 개를 가져올 때 사용한다.
+- selectList는 {}안의 매퍼 문장이 row 여러개를 가져올 때 사용한다.
 
 ## detail.jsp 받은 값 출력하기
 (1) Java
@@ -99,6 +101,7 @@ _ ********** 왜 selectOne을 쓰지? ***************
 - 공백주는 법 : ```&lt;``` 작성하기
 - 동영상 실행하는 태그 : ```<embed>``` , ```<iframe>```
 - 줄거리 출력하는 태그 : ```<pre style="white-space: pre-wrap;background-color:white;border:none">```
+
 
 # 자유게시판 만들기
 ## table 생성하기
@@ -119,7 +122,7 @@ CREATE SEQUENCE mb4_no_seq
     NOCYCLE
     NOCACHE;
     
-INSERT INTO movie_board5 VALUES (
+INSERT INTO movie_board4 VALUES (
     mb4_no_seq.nextval,
     '홍길동','8장','8장','1234',SYSDATE,0
 );
@@ -171,7 +174,7 @@ COMMIT;
 ## main.jsp , nav.jsp와 연결시키기
 
 ## VO에 dbday 변수 추가하기
-- 날짜를 simple-date 형식으로 변경하기 위함임
+- 날짜를 simple-date 형식으로 변경해서 저장하기 위함임
 
 ## board-mapper에 SQL문장 작성하기
 
