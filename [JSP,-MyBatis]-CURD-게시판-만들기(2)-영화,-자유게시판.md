@@ -227,3 +227,97 @@ int curpage=Integer.parseInt(strPage);
 
 
 (2) HTML
+
+
+## list.jsp에서 새글 추가 버튼 만들기
+```html
+<a href="../main/main.jsp?mode=10" class="btn btn-sm btn-primary">새글</a>
+```
+## main.jsp에 mode10번 include하기
+```jsp
+<%
+case 10:
+ jsp="../freeboard/insert.jsp";
+ break;
+%>
+```
+
+## freeboard/insert.jsp 만들기
+- 기존 것 복붙하기
+- 첨부파일 기능 삭제
+- <form method="post" action="../freeboard/insert_ok.jsp">로 변경하기
+
+## freeboard/insert_ok.jsp 만들기
+- 역할 : 사용자가 보내준 데이터를 받아서 DAO와 연결하고 list.jsp로 이동하기
+- 사용자가 입력한 값 한글로 변환하기
+```jsp
+<%
+	request.setCharacterEncoding("utf-8");
+%>
+```
+
+- 메모리 할당하기
+```JSP
+<jsp:useBean id="vo" class="com.sist.dao.BoardVO">
+</jsp:useBean>
+```
+
+- vo에 사용자가 보내준 값을 채우라고 명령 내리기
+  - useBean의 id와 setProperty의 name이 꼭 일치해야함
+```jsp
+<jsp:setProperty name="vo" property="*"/>
+```
+
+- 자바코드로 변환하면 아래와 같음
+```java
+vo.setName(request.getParameter("name"));
+vo.setNo(request.getParameter("no"));
+// 이하 생략
+```
+
+- DAO에 값 넘겨주기
+  - DAO에서 freeboardInsert를 만들어 줘야함
+```JSP
+<%
+	BoardDAO.freeboardInsert(vo);
+%>
+```
+
+## board-mapper에 SQL 쿼리문장 작성하기
+```
+<insert id="freeBoardInsert" parameterType="com.sist.dao.BoardVO">
+ 		INSERT INTO movie_board4 VALUES(
+ 			mb_no_seq.nextval,
+ 			#{name},
+ 			#{subject},
+ 			#{content},
+ 			#{pwd},
+ 			SYSDATE,
+ 			0
+ )
+</insert>
+```
+
+## DAO에서 freeBoardInsert만들기
+```java
+public static void freeBoardInsert(BoardVO vo)
+	{
+		SqlSession session=null;
+		try {
+			session=ssf.openSession(true);
+			session.insert("freeBoardInsert",vo);
+		} catch (Exception e) {
+			e.printStackTrace();
+		} finally {
+			if(session!=null)
+				session.close();
+		}
+	}
+```
+
+## freeboard/insert_ok.jsp에서 화면 이동시키기
+```jsp
+<%
+response.sendRedirect("../main/main.jsp?mode=9");
+%>
+```
