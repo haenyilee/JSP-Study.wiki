@@ -11,12 +11,17 @@ CREATE TABLE movie_board4(
      hit NUMBER DEFAULT 0,
      CONSTRAINT mb4_no_pk PRIMARY KEY(no)
 );
+```
+- 시퀀스 만들기 
+```
 CREATE SEQUENCE mb4_no_seq
     START WITH 1
     INCREMENT BY 1
     NOCYCLE
     NOCACHE;
-    
+```
+- 데이터값 집어넣기
+```    
 INSERT INTO movie_board4 VALUES (
     mb4_no_seq.nextval,
     '홍길동','8장','8장','1234',SYSDATE,0
