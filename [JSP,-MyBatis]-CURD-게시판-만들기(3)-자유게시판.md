@@ -509,6 +509,49 @@ boolean bCheck= BoardDAO.freeBoardUpdate(vo);
 # 자유게시판 삭제하기
 
 ## detail.jsp에 삭제 버튼 만들기
+- 삭제버튼
 ```jsp
-<a href="../main/main.jsp?mode=13&no=<%=vo.getNo() %>" class="btn btn-xs btn-success">삭제</a>
+<input type="button" class="btn btn-xs btn-success" id="delBtn" value="삭제">
+```
+
+- 삭제하기 버튼 클릭하면 보이는 비밀번호 칸 만들기
+```jsp
+<tr id="del" style="display:none">
+       	<td colspan="4" class="text-right">
+       	비밀번호: <input type=password class="input-sm" size=10 id="pwd">
+       		  <input type=submit value="삭제하기" class="btn-sm btn-danger">
+       	</td>
+</tr>
+```
+
+- 삭제하기 버튼 클릭하면 보이고, 클릭안하면 안보이도록 자바스크립트 작성하기
+```jsp
+<script type="text/javascript" srs="http://code.jquery.com/jquery.js"></script>
+<script>
+var i=0;
+$(function(){
+	$('#delBtn').click(function(){
+		// 조건제시하기
+		if(i==0){
+			$('#del').show();
+			$('#delBtn').val('취소');
+			i=1;
+		}
+		else{
+			$('#del').hide();
+			$('#delBtn').val('삭제');
+			i=0;
+		}
+			
+	})
+});
+</script>
+```
+
+
+## main.jsp에 delete.jsp include하기
+```jsp
+case 13:
+ 	jsp="../freeboard/delete.jsp";
+ 	break;
 ```
