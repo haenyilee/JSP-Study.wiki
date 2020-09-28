@@ -1,6 +1,4 @@
-
-
-# 자유게시판 만들기
+# 자유게시판 셋팅
 ## table 생성하기
 ```
 CREATE TABLE movie_board4(
@@ -65,6 +63,8 @@ COMMIT;
 ## mapper 제작하기
 - 새로 생성한 mapper파일은 xml에 등록해둬야 마이바티스가 읽어갈 수 있다.
 
+
+# 자유게시판 목록 출력하기
 ## [freeboard]폴더에 list.jsp만들기
 - 모양만 잡아둔다.
 
@@ -83,8 +83,6 @@ ID명칭을 다르게 줘야 한다.
 
 
 ## [freeboard/list.jsp]
-- import
-
 (1) Java
 - 사용자가 요청(전송)한 데이터는 톰캠이 모든 데이터를 묶어서 request라는 객체에 첨부한다.
 - 모든 데이터가 request를 통해서 들어오는데, 이때 이 값을 받는 메소드를 `request.getParameter()`라고 한다.
@@ -116,16 +114,18 @@ int curpage=Integer.parseInt(strPage);
 	map.put("end", end);
 	List<BoardVO> list = BoardDAO.freeBoardListData(map);
 ```
-#### List
+#### cf. List
+```
 - ArrayList는 비동기화(섞여서 값을 가져오기 때문에 속도는 빠르지만 순서가 뒤섞여져서 값을 가져옴) 
 이미 저장되어 있는 데이터를 사용할때 주로 사용함(오라클)
 - Vector : 동기화(다 읽어서 저장이 된 후에 값을 가져옴)방식임, 속도가 느림
 - LinkedList() : C언어 호환할 때 사용함
-
+```
 
 (2) HTML
 
-# 새글 insert
+
+# 자유게시판 새글 추가하기
 
 ## list.jsp에서 새글 추가 버튼 만들기
 - 클릭하면 mode 10번인 insert.jsp로 넘어가야 한다.
@@ -224,7 +224,7 @@ response.sendRedirect("../main/main.jsp?mode=9");
 ```
 
 
-# 상세보기
+# 자유게시판 글 상세보기
 
 ## list.jsp 에서 제목 클릭하면 detail.jsp로 넘어가게 만들기
 - <a> 태그 사용하기
@@ -295,8 +295,9 @@ vo=session.selectOne("freeBoardDetailData",no);
 (2) HTML
 
 
+# 자유게시판 수정, 삭제, 목록으로 돌아가기
 
-## detail.jsp에 수정,삭제,목록 버튼 만들기
+## detail.jsp에 수정,삭제,목록회귀 버튼 만들기
 ```jsp
 <tr>
      <td colspan="4" class="text-right">
