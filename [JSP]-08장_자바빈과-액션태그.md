@@ -1,9 +1,8 @@
 # 액션태그
 - 자바 문법을 태그형으로 제작한 것이 액션태그이다.
 - 형식 : ```<jsp: >```
-- 3가지만 기억하면 됨
-
-  (1) ```<jsp:include page="첨부할 jsp파일명">``` <br>
+- 아래 3가지 종류만 기억하면 된다. <br>
+(1) ```<jsp:include page="첨부할 jsp파일명">``` <br>
   (2) ```<jsp:useBean id="dao" class="MemberDAO">``` <br>
   (3) ```<jsp:setProperty name="객체명" property="">```
 
@@ -34,7 +33,7 @@ MemberVO vo=new MemberVO();
 ```
 
 
-## 3. ```<jsp:setProperty name="객체명" property="">```
+## 3. ```<jsp:setProperty name="객체명" property="변수명" value="값">```
 - name : id명칭
 - property : 변수명
 - setProperty는 setXxx()에 값을 채워주는 역할을 담당한다.
