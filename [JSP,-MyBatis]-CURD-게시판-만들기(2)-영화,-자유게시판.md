@@ -184,6 +184,46 @@ ID명칭을 다르게 줘야 한다.
 
 ## DAO 작성
 
-#### 
+
+## [freeboard/list.jsp]
+- import
+
+(1) Java
+- 사용자가 요청(전송)한 데이터는 톰캠이 모든 데이터를 묶어서 request라는 객체에 첨부한다.
+- 모든 데이터가 request를 통해서 들어오는데, 이때 이 값을 받는 메소드를 `request.getParameter()`라고 한다.
+
+- ```list.jsp?page=1```의 값을 받게 되면 ```request.getParameter("page");```의 결과값이 1이다.
+- ```list.jsp``` 의 값을 받게 되면 ```request.getParameter("page");```의 결과값이 null이다.
+  - ```if(strPage==null)```
+- ```list.jsp?page=``` 의 값을 받게 되면 ```request.getParameter("page");```의 결과값이 ""(공백)이다.
+  - ```if(strPage.equals(""))```
+
+```jsp
+	String strPage=request.getParameter("page");
+	if(strPage==null)
+		strPage="1";
+```
+
+- 현재 페이지 받기
+```jsp
+int curpage=Integer.parseInt(strPage);
+```
+
+- 사용자가 요청한 페이지의 첫번째 데이터와 마지막 데이터의 번호를 map으로 받아서 리스트로 묶어두기
+```jsp
+	Map map = new HashMap();
+	int rowSize=10;
+	int start=rowSize*(curpage-1)+1; // 오라클
+	int end=rowSize*curpage;
+	map.put("start", start);
+	map.put("end", end);
+	List<BoardVO> list = BoardDAO.freeBoardListData(map);
+```
+#### List
+- ArrayList는 비동기화(섞여서 값을 가져오기 때문에 속도는 빠르지만 순서가 뒤섞여져서 값을 가져옴) 
+이미 저장되어 있는 데이터를 사용할때 주로 사용함(오라클)
+- Vector : 동기화(다 읽어서 저장이 된 후에 값을 가져옴)방식임, 속도가 느림
+- LinkedList() : C언어 호환할 때 사용함
 
 
+(2) HTML
