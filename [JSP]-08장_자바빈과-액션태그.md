@@ -1,9 +1,69 @@
-# 액션태그 : ```<jsp: ~ >```
-- ```<jsp:include>```
-- ```<jsp:useBean>```
-- ```<jsp:setProperty>```
+# 액션태그
+- 자바 문법을 태그형으로 제작한 것이 액션태그이다.
+- 형식 : ```<jsp: >```
+- 3가지만 기억하면 됨
 
-# 액션태그의 목적은?
+  (1) ```<jsp:include page="첨부할 jsp파일명">``` <br>
+  (2) ```<jsp:useBean id="dao" class="MemberDAO">``` <br>
+  (3) ```<jsp:setProperty name="객체명" property="">```
+
+
+
+## 1. ```<jsp:include page="첨부할 jsp파일명">```
+
+
+
+
+
+## 2. ```<jsp:useBean id="dao" class="MemberDAO">```
+- id는 객체명이 된다.
+- 자바에서의 코딩으로 구현하면 아래와 같으며, 메모리 할당을 하는 용도로 사용된다.
+```JAVA
+MemberDAO dao = new MemberDAO();
+
+```
+
+- 아래 자바코딩처럼 메모리 할당하지 말고, 
+```java
+MemberVO vo=new MemberVO();
+```
+
+- 아래 JSP 액션 태그를 써야 한다.
+```jsp
+<jsp:useBean id="vo" class="MemberVO">
+```
+
+
+## 3. ```<jsp:setProperty name="객체명" property="">```
+- name : id명칭
+- property : 변수명
+- setProperty는 setXxx()에 값을 채워주는 역할을 담당한다.
+
+
+- 자바에서의 아래 코딩이
+```java
+vo.setName("홍길동");
+vo.setNo(1);
+```
+- jsp에서는 아래 액션태그로 대체된다.
+```jsp
+<jsp:setProperty name="vo" property="no" value="1">
+<jsp:setProperty name="vo" property="name" value="홍길동">
+```
+
+- *을 주게 되면 전체 변수에 값을 한 번에 채울 수 있다.
+```jsp
+<jsp:setProperty name="vo" property="no" value="*">
+```
+
+- 폼에 입력한 값을 자바 객체에 저장할때 유용하게 사용된다
+
+
+
+## 액션태그의 목적은?
+- 싱글턴
+- ```<% %>``` 형식의 자바 코딩을 제거하기 위함이다.
+
 ```
 	String name=request.getParameter("name");
 	String no = request.getParameter("no");
@@ -20,7 +80,14 @@
 ```
 - 위의 코딩과 같이 vo에 값을 채워주는 과정을 하나로 줄여주기 위해 사용한다.
 
-# 액션 태그 연습
+
+
+
+
+
+
+# useBean/setProperty 액션 태그 연습하기
+
 ## MemberBeans.java 만들기
 
 ## input.jsp만들기
