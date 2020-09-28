@@ -291,20 +291,39 @@ vo=session.selectOne("freeBoardDetailData",no);
 
 ## detail.jsp에서 화면에 출력하기
 (1) Java
+- 첨부파일 내용 빼고 기존 detial.jsp와 동일
 
 (2) HTML
-
-
-# 자유게시판 수정, 삭제, 목록으로 돌아가기
-
-## detail.jsp에 수정,삭제,목록회귀 버튼 만들기
+- 첨부파일 내용 빼고 기존 detial.jsp와 동일
+- 목록으로 돌아가기 버튼 만들기
 ```jsp
-<tr>
-     <td colspan="4" class="text-right">
-           <a href="../main/main.jsp?mode=12&no=<%=vo.getNo() %>" class="btn btn-xs btn-primary">수정</a>
-           <a href="../main/main.jsp?mode=13&no=<%=vo.getNo() %>" class="btn btn-xs btn-success">삭제</a>
-           <a href="../main/main.jsp?mode=9" class="btn btn-xs btn-danger">목록</a>
-     </td>
-</tr>
+<a href="../main/main.jsp?mode=9" class="btn btn-xs btn-danger">목록</a>
 ```
 
+
+
+# 자유게시판 수정하기
+
+## detail.jsp에 수정 버튼 만들기
+```jsp
+<a href="../main/main.jsp?mode=12&no=<%=vo.getNo() %>" class="btn btn-xs btn-primary">수정</a>
+```
+
+## main.jsp에 update.jsp include하기
+```jsp
+<%
+switch(index)
+{
+  case 12:
+   jsp="../freeboard/update.jsp";
+   break;
+}
+%>
+```
+
+# 자유게시판 삭제하기
+
+## detail.jsp에 삭제 버튼 만들기
+```jsp
+<a href="../main/main.jsp?mode=13&no=<%=vo.getNo() %>" class="btn btn-xs btn-success">삭제</a>
+```
