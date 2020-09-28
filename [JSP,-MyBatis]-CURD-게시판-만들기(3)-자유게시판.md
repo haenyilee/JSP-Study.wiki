@@ -411,6 +411,99 @@ try
 ```jsp
 
 ```
+## board-mapper에서쿼리문 작성하기
+(1) 저장된 비밀번호 가져오기
+- 수정 시, 입력한 비밀번호와 일치하는 지 확인하기 위함임
+```xml
+<select id="freeBoardGetPassword" resultType="String" parameterType="int">
+ 		SELECT pwd FROM movie_board4
+ 		WHERE no=#{no}
+</select>
+```
+
+(2) 내용 수정하기
+```xml
+<update id="freeBoardUpdtae" parameterType="com.sist.dao.BoardVO">
+ 		UPDATE movie_board4 SET
+ 		name=#{name},
+ 		subject=#{subject},
+ 		content=#{content}
+ 		WHERE no=#{no}
+ </update>
+```
+
+## DAO에서 쿼리 실행 후 값 모으기
+(1) 비밀번호 검증 후, 데이터 받아오기
+- bCheck : 비밀번호 맞으면 true, 틀리면 false를 반환함
+```java
+public static boolean freeBoardUpdate(BoardVO vo)
+{
+	boolean bCheck=false;
+	
+	SqlSession session = null;
+	return bCheck;
+}
+```
+- 연결할 커넥션 객체 얻어오기
+```java
+session=ssf.openSession(true);
+```
+
+- SQL 문장 실행 요청하기
+  - 비밀번호 가지고 오기
+```java
+String db_pwd= session.selectOne("freeBoardGetPassword", vo.getNo());
+```
+
+
+- 비밀번호 일치할 때
+```java
+if(db_pwd.equals(vo.getPwd()))
+{
+	bCheck=true;
+	session.update("freeBoardUpdtae",vo);
+	session.commit();
+}
+```
+
+
+- 비밀번호 일치하지 않을 때 
+```java
+else
+{
+	bCheck=false;
+}
+``` 
+
+
+## update_ok.jsp
+- DAO에서 비밀번호 검증 결과 받아오기
+```jsp
+<%
+boolean bCheck= BoardDAO.freeBoardUpdate(vo);
+%>
+```
+- 비밀번호 맞으면 mode=11로 이동하기
+```jsp
+<%
+	if(bCheck==true)
+	{
+		response.sendRedirect("../main/main.jsp?mode=11&no="+vo.getNo());
+	}
+%>
+```
+- 비밀번호 틀리면 update.jsp로 다시 이동하기
+```jsp
+<%
+	else
+	{
+		<script>
+		alert("비밀번호가 틀립니다");
+		history.back();
+		</script>
+	}
+%>
+```
 
 
 # 자유게시판 삭제하기
