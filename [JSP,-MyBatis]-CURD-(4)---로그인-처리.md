@@ -191,10 +191,10 @@ String log_jsp="";
 - new Connection()이 여러 개 있는데 사용 중이면 true, 사용 중 아니면 false이다. 
   - 커넥션을 close하면 false로 변경되어 사용 가능한 상태로 변한다. 
 
-#### JSP실행 시, 구동되는 메서드 
-- _jspInit() : 환경 설정
-- _jspService() : 사용자가 요청한 파일을 실행하기
-- _jspDestroy() : 메모리 해제
+> <JSP실행 시, 구동되는 메서드>
+> - _jspInit() : 환경 설정
+> - _jspService() : 사용자가 요청한 파일을 실행하기
+> - _jspDestroy() : 메모리 해제
 
 
 - id몇 개 존재하는지 확인하기
@@ -229,5 +229,48 @@ else
 }
 ```
 
+## login_ok.jsp
+- DAO보낸 값 받기
+```jsp
+<%
+    MemberVO vo=MemberDAO.memberLogin(id, pwd);
+%>
+```
+- id 틀린 경우 로그인 창으로 이동
+```jsp
+        if(vo.getMsg().equals("NOID"))
+	{
+%>
+		<script>
+		alert("ID가 존재하지 않습니다!")
+		history.back();
+		</script>
+<%
+		
+	}
+```
 
-- 로그인이 되면 main.jsp로 이동시키기
+- id 존재, pwd 틀린 경우 로그인 창으로 이동
+```jsp
+        else if(vo.getMsg().equals("NOPWD"))
+	{
+%>
+		<script>
+		alert("비밀번호가 일치하지 않습니다!")
+		history.back();
+		</script>
+<%
+	}
+```
+- id 존재, pwd 맞는 경우 id,name,admin여부를 서버에 저장하고 main.jsp로 이동하기
+  - 사용 중인 모든 jsp안에서 세션에 등록된 모든 데이터를 사용할 수 있다.
+```jsp
+	else
+	{
+		session.setAttribute("id", vo.getId());
+		session.setAttribute("name", vo.getName());
+		session.setAttribute("admin", vo.getAdmin());
+		response.sendRedirect("../main/main.jsp");
+	}
+%>
+```
