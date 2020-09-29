@@ -34,9 +34,9 @@ COMMIT;
 - member폴더 안에 login.jsp, login_ok.jsp , logout.jsp , logout_ok.jsp 만들기
 
 # 2. 로그인 처리하기
-## 1) main.jsp
+## main.jsp
 (1) Java
-- 로그인 id값 받기
+- 사용자가 전송한 로그인 세션 id값 받기
   - 세션에 저장이 되면 데이터 값이 존재하지만, 저장이 안된 경우에는 null값을 가지고 있다. 
   - getAttribute메서드는 반드시 Object로 값을 받기 때문에 반드시 형변환을 해야한다.
 ```jsp
@@ -44,7 +44,7 @@ COMMIT;
 String id=(String)session.getAttribute("id");
 %>
 ```
-- 로그인 된 경우, 안된경우 나눠서 처리하기
+- 로그인 된 경우, 안된경우 나눠서 화면 전환 처리하기
 ```jsp
 String log_jsp="";
    	if(id==null)
@@ -56,8 +56,28 @@ String log_jsp="";
    	}
 ```
 
-(2) HTML
+(2) HTML : 화면 전환 결과 출력하기
 - log_jsp.jsp include하기
 ```jsp
 <jsp:include page="<%=log_jsp %>"></jsp:include>
 ```
+
+## login.jsp
+- <form> 태그로 값보내기
+  - method : get/post(보안) 중에서 선택하기
+  - action : 데이터를 받을 파일명 작성하기
+  - ```</form>```의 위치 : 전송할 내용의 다음부분
+```jsp
+<form method=post action="post">
+  <table>
+   /* 중략 */
+  </table>
+</form>
+```
+
+- 일반 버튼으로 되어 있는 로그인 버튼을 데이터 보내는 유형으로 변경하기
+```jsp
+<input type=submit value="로그인" class="btn btn-sm btn-success">
+```
+
+## login_ok.jsp
