@@ -41,3 +41,7 @@
 	response.sendRedirect("../main/main.jsp");
 %>
 ```
+
+
+## nav.jsp table-hover적용하기
+- <head> 부터 <nav>까지 적용하기
