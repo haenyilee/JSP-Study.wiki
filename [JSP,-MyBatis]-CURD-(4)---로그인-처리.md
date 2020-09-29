@@ -188,6 +188,46 @@ String log_jsp="";
 (2) 로그인 처리
 - 로그인 처리가 완료되면 세션에 저장해야 하는데, 세션에 저장할 때 3개를 저장해야 한다.
    - id, name, admin여부가 세션에 저장되어야 한다.
+- new Connection()이 여러 개 있는데 사용 중이면 true, 사용 중 아니면 false이다. 
+  - 커넥션을 close하면 false로 변경되어 사용 가능한 상태로 변한다. 
+
+#### JSP실행 시, 구동되는 메서드 
+- _jspInit() : 환경 설정
+- _jspService() : 사용자가 요청한 파일을 실행하기
+- _jspDestroy() : 메모리 해제
+
+
+- id몇 개 존재하는지 확인하기
+```java
+int count=session.selectOne("memberIdCheck",id);
+```
+
+- id가 존재하지 않으면 NOID라는 메세지 보내기
+```java
+if(count==0) 
+{
+	vo.setMsg("NOID");
+}		
+```
+
+- id 존재하면 member정보 가져오기
+```JAVA
+else
+{
+    vo=session.selectOne("memberGetInfoData",id);
+}
+```
+- 가져온 member정보의 pwd와 사용자가 입력한 pwd 비교하기
+```JAVA
+if(pwd.equals(vo.getPwd()))
+{
+      vo.setMsg("OK");
+}
+else
+{
+      vo.setMsg("NOPWD");
+}
+```
 
 
 - 로그인이 되면 main.jsp로 이동시키기
