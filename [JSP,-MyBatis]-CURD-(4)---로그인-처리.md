@@ -1,4 +1,5 @@
-# 테이블 생성
+# 1. 기초 셋팅
+## (1) 멤버 테이블 생성
 ```
 DROP TABLE member;
 CREATE TABLE member4(
@@ -28,10 +29,12 @@ INSERT INTO member4 VALUES('hong','1234','홍길동','hong@naver.com','2000-01-0
 COMMIT;
 ```
 
-## 폴더 및 JSP 생성하기
+## (2) 폴더 및 JSP 생성하기
+- webcontent안에 member폴더 만들기
+- member폴더 안에 login.jsp, login_ok.jsp , logout.jsp , logout_ok.jsp 만들기
 
-# 로그인 처리하기
-## main.jsp
+# 2. 로그인 처리하기
+## 1) main.jsp
 (1) Java
 - 로그인 id값 받기
   - 세션에 저장이 되면 데이터 값이 존재하지만, 저장이 안된 경우에는 null값을 가지고 있다. 
