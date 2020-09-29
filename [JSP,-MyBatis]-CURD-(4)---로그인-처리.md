@@ -30,4 +30,31 @@ COMMIT;
 
 ## 폴더 및 JSP 생성하기
 
+# 로그인 처리하기
 ## main.jsp
+(1) Java
+- 로그인 id값 받기
+  - 세션에 저장이 되면 데이터 값이 존재하지만, 저장이 안된 경우에는 null값을 가지고 있다. 
+  - getAttribute메서드는 반드시 Object로 값을 받기 때문에 반드시 형변환을 해야한다.
+```jsp
+<%
+String id=(String)session.getAttribute("id");
+%>
+```
+- 로그인 된 경우, 안된경우 나눠서 처리하기
+```jsp
+String log_jsp="";
+   	if(id==null)
+   	{
+   		log_jsp="../member/login.jsp";
+   	}
+   	else{
+   		log_jsp="../member/logout.jsp";
+   	}
+```
+
+(2) HTML
+- log_jsp.jsp include하기
+```jsp
+<jsp:include page="<%=log_jsp %>"></jsp:include>
+```
