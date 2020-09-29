@@ -101,7 +101,7 @@ String log_jsp="";
 ```
 
 (2) HTML : 화면 전환 결과 출력하기
-- log_jsp.jsp include하기
+- log_jsp include하기
 ```jsp
 <jsp:include page="<%=log_jsp %>"></jsp:include>
 ```
