@@ -42,6 +42,53 @@
 %>
 ```
 
+# 메뉴 흐름 제어하기
+- 회원, 마이페이지
+
 
 ## nav.jsp table-hover적용하기
 - <head> 부터 <nav>까지 적용하기
+
+- 로그인되면 => 회원가입, 아이디찾기, 비밀번호 찾기 대신 회원수정, 회원탈퇴 메뉴 활성화하기
+  - id=null이면 로그인되지 않은 상태임
+```jsp
+ <%
+ 	String id=(String)session.getAttribute("id");
+ 
+ %>
+```
+```jsp
+ <ul class="dropdown-menu">
+        <%
+        	if(id==null)
+        	{
+        %>
+	          <li><a href="#">회원가입</a></li>
+	          <li><a href="#">아이디찾기</a></li>
+	          <li><a href="#">비밀번호찾기</a></li>
+        <%
+        	}
+        	else
+        	{
+        %>
+        		<li><a href="#">회원수정</a></li>
+         		<li><a href="#">회원탈퇴</a></li>
+        <%
+        	}
+        %>
+</ul>
+```
+
+- 로그인 안된 상태면, 영화 예매 기능 비활성화 하기
+```jsp
+      <%
+      	if(id!=null)
+      	{
+      %>
+	      <li><a href="#">영화추천</a></li>
+	      <li><a href="#">영화예매</a></li>
+	      <li><a href="#">마이페이지</a></li>
+      <%
+      	}
+      %>
+```
