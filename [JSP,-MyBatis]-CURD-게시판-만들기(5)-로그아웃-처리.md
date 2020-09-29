@@ -92,3 +92,32 @@
       	}
       %>
 ```
+
+- 어드민 계정 정보도 받아오기
+```jsp
+String admin=(String)session.getAttribute("admin");
+```
+
+- 어드민 계정이면 마이페이지 대신 예매 현황이 보이도록 하기
+```jsp
+      <%
+      	if(id!=null)
+      	{
+      %>
+	      <li><a href="#">영화예매</a></li>
+	      <li><a href="#">영화추천</a></li>
+	      <%
+	      	if(admin.equals("n"))
+	      	{
+	      %>
+	      		<li><a href="#">마이페이지</a></li>
+	      <%
+	      	}
+	      	else
+	      	{
+	      %>
+	      		<li><a href="#">예매 현황</a></li>
+	      <%
+	      	}
+	      %>
+```
