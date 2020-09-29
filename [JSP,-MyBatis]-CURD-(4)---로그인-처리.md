@@ -81,3 +81,50 @@ String log_jsp="";
 ```
 
 ## login_ok.jsp
+- 사용자가 보낸 id와 pwd받기
+  - login.jsp의 <input>태그에서 보낸 값을 받는 것임
+  - <input>태그에서 name과 getParameter뒤에 값이 같아야 값을 받을 수 있음
+```jsp
+<%
+	String id=request.getParameter("id");
+	String pwd=request.getParameter("pwd");
+%>
+```
+
+> 자바에서 값 받을 때 : name사용 <br>
+> css제어 할 때 : id사용
+
+
+## member-mapper.xml에서 쿼리문장 작성하기
+(1) member-mapper.xml 파일 만들기
+> 매퍼를 기능 별로 따로 만드는 이유는? <br>
+> : 재사용을 편하게 하기 위해서 
+
+(2) id 존재하는지 확인하기
+- 사용자가 입력한 id와 일치하는 id의 갯수가 몇 개인가?
+  - 0이면 존재x, 1이면 존재o
+```xml
+<select id="memberIdCheck" resultType="int" parameterType="String">
+		SELECT COUNT(*) FROM member
+		WHERE id=#{id}
+</select>
+```
+
+(3) pwd 확인하기
+```xml
+<select id="memberGetPassword" resultType="String" parameterType="String">
+		SELECT pwd FROM member
+		WHERE id=#{id}
+</select>
+```
+
+## Config.xml에 매퍼 등록하기
+```xml
+<mapper resource="com/sist/dao/member-mapper.xml"/>
+```
+- 실제 프로젝트 할때는 패키지를 용도별로 vo, mapper,dao 따로 만들어서 mapper패키지를 한 번에 Config.xml에 등록하기
+
+- DAO에서 로그인 확인 처리 결과 받기
+
+
+- 로그인이 되면 main.jsp로 이동시키기
