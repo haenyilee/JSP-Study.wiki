@@ -33,10 +33,12 @@ COMMIT;
 - webcontent안에 member폴더 만들기
 - member폴더 안에 login.jsp, login_ok.jsp , logout.jsp , logout_ok.jsp 만들기
 
+## (3) VO만들기
+
 # 2. 로그인 처리하기
 ## main.jsp
 (1) Java
-- 사용자가 전송한 로그인 세션 id값 받기
+- 세션에 저장된 id값 받기
   - 세션에 저장이 되면 데이터 값이 존재하지만, 저장이 안된 경우에는 null값을 가지고 있다. 
   - getAttribute메서드는 반드시 Object로 값을 받기 때문에 반드시 형변환을 해야한다.
 ```jsp
@@ -110,10 +112,10 @@ String log_jsp="";
 </select>
 ```
 
-(3) pwd 확인하기
+(3) 로그인 세션정보 확인하기
 ```xml
-<select id="memberGetPassword" resultType="String" parameterType="String">
-		SELECT pwd FROM member
+<select id="memberGetInfoData" resultType="com.sist.dao.MemberVO" parameterType="String">
+		SELECT pwd,id,name,admin FROM member
 		WHERE id=#{id}
 </select>
 ```
@@ -124,7 +126,26 @@ String log_jsp="";
 ```
 - 실제 프로젝트 할때는 패키지를 용도별로 vo, mapper,dao 따로 만들어서 mapper패키지를 한 번에 Config.xml에 등록하기
 
-- DAO에서 로그인 확인 처리 결과 받기
+
+## MemberDAO.java
+
+(1) 자바 파일 생성하기
+(2) XML읽어서 데이터를 저장하는 객체 만들기 (공통모듈)
+```java
+	private static SqlSessionFactory ssf;
+	static {
+		try {
+			Reader reader = Resources.getResourceAsReader("Config.xml");
+			ssf=new SqlSessionFactoryBuilder().build(reader);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+```
+
+(2) 로그인 처리
+- 로그인 처리가 완료되면 세션에 저장해야 하는데, 세션에 저장할 때 3개를 저장해야 한다.
+   - id, name, admin여부가 세션에 저장되어야 한다.
 
 
 - 로그인이 되면 main.jsp로 이동시키기
