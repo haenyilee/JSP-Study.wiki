@@ -43,6 +43,7 @@ request는 각 jsp마다 다른 request를 가지고 있어서, 화면 변경이
 ## 4. 저장기간 설정하는 방법 : ```setMaxInactiveInterval(1/1000초 단위)```
 - 기본 디폴트 : 1800초(=30분)
 
+<br>
 # cookie의 주요 메서드
 
 ## 쿠키 저장하기 : ```Cookie cookie = new Cookie(키,값);```
@@ -61,4 +62,7 @@ request는 각 jsp마다 다른 request를 가지고 있어서, 화면 변경이
 
 ## 키를 읽어오는 메서드 : ```cookie명.getName()````
 ## 값을 읽어오는 메서드 : ```cookie명.getValue()````
-## : ```setPath("")```
+## 쿠키 전송범위 지정하기 : ```setPath("/")```
+- `/` 에 저장하면 전체 url에 전송된다.
+
+## 쿠키 삭제하기 : ```cookie명.setAge(0)```
