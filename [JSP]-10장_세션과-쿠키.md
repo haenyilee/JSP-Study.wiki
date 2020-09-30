@@ -60,8 +60,8 @@ request는 각 jsp마다 다른 request를 가지고 있어서, 화면 변경이
 
 ## 저장된 쿠키 값 받기 : ```request.getCookies()```
 
-## 키를 읽어오는 메서드 : ```cookie명.getName()````
-## 값을 읽어오는 메서드 : ```cookie명.getValue()````
+## 키를 읽어오는 메서드 : ```cookie명.getName()```
+## 값을 읽어오는 메서드 : ```cookie명.getValue()```
 ## 쿠키 전송범위 지정하기 : ```setPath("/")```
 - `/` 에 저장하면 전체 url에 전송된다.
 
