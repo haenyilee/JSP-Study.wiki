@@ -159,7 +159,8 @@ JAXB : 빅데이터, 데이터값을 자바에 채운다 , binding
 - 받을 값이 없으면 resulttype필요없다
 
 - Element : selectKey
-  - Content Model : (include | trim | where | set | foreach | choose | if | bind)*
+  - 마이바티스에서 제공하는 기능으로 자동증가값을 설정하여 값을 INSERT할 때 주로 사용한다.
+  - 참고 : [selectKey](https://yookeun.github.io/java/2014/07/11/mybatis-selectkey/)
 ```
 <insert id="boardInsert" parameterType="DataBoardVO">
     <!-- Sequence 
