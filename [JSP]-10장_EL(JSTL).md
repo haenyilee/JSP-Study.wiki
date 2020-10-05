@@ -30,23 +30,23 @@
   - ```${i}문자열``` 으로 보통 작성한다.
 
 #### 1. ```${requestScope.id}```
-
 - ```request.getAttribute("id")```와 같은 코딩
 - 한 개의 JSP에서 사용이 가능하다.
 - 한 번 사용하고 버리는 경우에 ```request.setAttribute()```
 
 #### 2. ```${sesisonScope.id}```
-
 - ```sesison.getAttribute("id")```와 같은 코딩
 - 프로젝트 내 모든 JSP에서 사용이 가능함
 - 여러 개의 JSP에서 공통으로 사용되는 데이터가 있는 경우에 ```session.setAttribute()```
 
 #### 3. ```${applicationScope.id}``` 
-
 - ```application.getAttribute("id")```와 같은 코딩
 
 
 #### 4. ```${parm.id}``` = ```request.getParameter("id")```
+- set/getParameter는 사용자가 요청한 데이터를 받을 때 사용한다.
+- set/getAttribute는 사용자가 요청한 데이터 외의 다른 데이터를 받을 때 사용한다.
+
 ```jsp
 <h1>request에 있는 데이터 출력</h1>
 이름(방식1):<%=request.getAttribute("name") %> <br>
