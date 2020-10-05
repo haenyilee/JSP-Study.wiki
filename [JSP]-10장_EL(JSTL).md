@@ -1,9 +1,7 @@
-##
+## MVC구조
 - M : JAVA
 - V : JSP
 - C : Servlet
-
-
 
 # EL
 - el : Express Language
