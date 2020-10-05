@@ -1,0 +1,130 @@
+#
+1. Create [main] folder
+2. Change Java Resources JRE System Library
+3. Insert WEB-lib
+- 라이브러리를 관리하는 프로그램이 maven임
+
+##
+- M : JAVA
+- V : JSP
+- C : Servlet
+
+# el.jsp
+- el : Express Language
+- 화면을 출력할때 사용한다.
+- 실무에서는 자바와 HTML을 분리해서 사용한다.
+- HTML만으로는 자바에서 가지고 오는 데이터를 출력할 수 있는 기능이 없기 때문에, 출력할 수 있는 기능을 제공해주는 대표적인 프로그램이 EL이다.
+- 제어문이 HTML에는 존재하지 않기 때문에 태그 형식으로 제어문을 제공하는 것을 JSTL이라고 한다.
+  - JSTL : Java Standard Tag Library 
+- EL + JSTL = 스프링에서 출력용으로 사용하는 프로그램
+- 스프링은 데이터베이스와 기타 자바 기능을 관리하고 출력은 JSP가 담당한다. 이때 JSP에서 사용되는 것이 EL과 JSTL이다.
+
+- EL을 사용하게 되면 ```<%= %>```이 사라지고 ```${}```를 사용한다.
+- JSP 출력 태그 종류 : ```<%= %>``` , ```out.println```
+- 선언문( ```<%@ %>``` )은 사라지지 않는다.
+- ```${자바의 일반변수}``` (X) , ```${requestScope.key명}``` (O)
+
+## ```${}```를 출력하는 방법
+1. JAVA
+- request, session, application에 데이터 값을 담아줘야 한다.
+
+2. HTML
+- {}사이에는 key이름이 들어가야 한다.
+- key를 입력하면 결과값을 출력한다. 
+- 변수명을 작성하지 않도록 유의한다.
+- (request/session/application)Scope. 부분은 생략이 가능하다.
+- 이때 key명칭이 중복된다면 1. request ▶ 2. session ▶ 3. application 순으로 값을 출력한다.
+
+- 문자열 결합 : ```${i+="문자열"}```
+  - ```${i} 문자열``` 으로 보통 작성한다.
+
+```jsp
+<h1>request에 있는 데이터 출력</h1>
+이름(방식1):<%=request.getAttribute("name") %> <br>
+이름(방식2):${requestScope.name} <br>
+이름(방식3):${name} <br>
+
+성별:${sex }<br>
+
+<h1>session에 있는 데이터 출력</h1>
+이름(방식2):${sessionScope.name1} <br>
+이름(방식3):${name1} <br>
+
+성별:${sex1 }<br>
+
+<h1>application에 있는 데이터 출력</h1>
+```
+
+
+# el2.jsp
+## maven라이브러리 다운로드
+https://mvnrepository.com/artifact/javax.servlet/jstl/1.2
+https://mvnrepository.com/artifact/taglibs/standard/1.1.2
+
+## JSTL(Java Standard Tag Library)의 종류
+- XML로 제작하기 때문에 여는태그, 닫는태그, 따옴표 작성에 유의해야 한다.
+- core : 변수 설정 , 제어문 , URL , 파일 이동
+- format : 문자변환 ,  날짜변환 , 숫자변환
+- fn : 문자열함수 , 컬렉션함수를 제어
+- xml : XML파싱(manager.java)
+- sql : 오라클 연결
+
+## 태그 라이브러리 선언
+```<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>```
+
+## core
+#### 1. 변수 선언
+
+- ```<c:set var="id" value="admin">```
+- ```request.setAttribute("id",admin)```와 같은 코딩이다.
+- var는 key , value에는 데이터 값이 들어간다.
+
+
+
+#### 2. 제어문
+(1) ```<c:if test="조건문">``` <br>
+
+(2) ```<c:for var="i" begin="1" end="10" step="1">```
+- var : 변수명
+- begin : 초기값
+- end : 조건
+  - ```<=```이 포함되어 있다.
+- step : 증가식
+  - 증가는 가능하지만, 감소는 불가능 하다.
+  - step=1은 생략이 가능하다.
+- ```for(int i=1;i<=10;i++```와 같은 코딩이다.
+
+(3) ```<c:forEach var="vo" items="list">```
+- items : 배열이나 컬렉션이 사용된다.
+```
+<c:forEach var="i" begin="1" end="10" step="1">
+	${i }&nbsp;
+</c:forEach>
+```
+
+
+(4) ```<c:forTokens var="s" values="red,green,blue,black,yellow" delims=",">```
+- values : 자를 문자열
+- delims : 구분 문자
+
+
+
+(5) switch문장
+```
+<c:choose>
+	<c:when test=="조건">처리문장</c:when>
+	<c:when test=="조건">처리문장</c:when>
+	<c:otherwise>디폴트</c:otherwise>		
+</c:choose>
+```
+
+#### 3. 파일이동
+(1) ```<c:redirect url="이동할 주소">``` <br>
+- ```response.sendRedirect("")```
+
+(2) ```<c:import>``` <br>
+- ```<c:set>```
+- ```<c:forEach>```
+- ```<c:if>``` : ```<c:else>```는 없다.
+- ```<c:choose>```
+- ```<c:redirect>```
