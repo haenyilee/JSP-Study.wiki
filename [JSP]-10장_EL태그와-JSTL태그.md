@@ -3,7 +3,7 @@
 - V : JSP
 - C : Servlet
 
-# EL
+# EL태그
 - el : Express Language
 - 화면을 출력할때 사용한다.
 - 실무에서는 자바와 HTML을 분리해서 사용한다.
@@ -64,6 +64,7 @@
 <h1>application에 있는 데이터 출력</h1>
 ```
 
+# JSTL 태그
 ## maven라이브러리 다운로드
 - 라이브러리를 관리하는 프로그램이 maven임
 - JSTL : https://mvnrepository.com/artifact/javax.servlet/jstl/1.2
@@ -80,8 +81,6 @@
 
 ## 태그 라이브러리 선언
 ```<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>```
-
-
 
 ## core
 #### 1. 변수 선언
