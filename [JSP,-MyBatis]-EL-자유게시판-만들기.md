@@ -17,3 +17,5 @@
 4. jsp로 결과값 보내주기
 - request에 값을 넣어주면 request가 공유되어서 jsp에서 결과값 출력이 가능해진다.
 
+## list.jsp
+
