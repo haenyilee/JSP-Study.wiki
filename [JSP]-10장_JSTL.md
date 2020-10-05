@@ -1,9 +1,3 @@
-#
-1. Create [main] folder
-2. Change Java Resources JRE System Library
-3. Insert WEB-lib
-- 라이브러리를 관리하는 프로그램이 maven임
-
 ##
 - M : JAVA
 - V : JSP
@@ -73,8 +67,9 @@
 ```
 
 ## maven라이브러리 다운로드
-- https://mvnrepository.com/artifact/javax.servlet/jstl/1.2
-- https://mvnrepository.com/artifact/taglibs/standard/1.1.2
+- 라이브러리를 관리하는 프로그램이 maven임
+- JSTL : https://mvnrepository.com/artifact/javax.servlet/jstl/1.2
+- Standard : https://mvnrepository.com/artifact/taglibs/standard/1.1.2
 
 
 ## JSTL(Java Standard Tag Library)의 종류
