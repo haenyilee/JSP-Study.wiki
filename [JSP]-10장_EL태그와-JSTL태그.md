@@ -80,19 +80,21 @@
 - sql : 오라클 연결
 
 ## 태그 라이브러리 선언
-```<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>```
+- ```<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>```
+- ```<%@ taglib prefix=fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>```
+- ```<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>```
 
 ## core
 #### 1. 변수 선언
 
-- ```<c:set var="id" value="admin">```
+- ```<c:set var="키" value="값">```
 - ```request.setAttribute("id",admin)```와 같은 코딩이다.
 - var는 key , value에는 데이터 값이 들어간다.
 
 
 
 #### 2. 제어문
-#### (1) ```<c:if test="조건문">``` <br>
+#### (1) ```<c:if test="조건문">결과값</c:if>``` <br>
 - test : 조건을 저장하는 속성
 - XML은 없는 속성을 사용하면 error발생한다.
 - else를 나타내는 속성이 없다.
@@ -104,6 +106,7 @@
 - end : 조건
   - ```<=```이 포함되어 있다.
 - step : 증가식
+  - 음수는 사용이 불가하다
   - 증가는 가능하지만, 감소는 불가능 하다.
   - step=1은 생략이 가능하다.
 - ```for(int i=1;i<=10;i++```와 같은 코딩이다.
@@ -123,7 +126,8 @@
 
 
 
-#### (5) switch문장
+#### (5) ```<c:choose>```
+- switch문장, 다중 if문에 사용한다.
 ```
 <c:choose>
 	<c:when test=="조건">처리문장</c:when>
