@@ -57,11 +57,13 @@
 
 #### (3) ```<c:forEach var="vo" items="list">```
 - items : 배열이나 컬렉션이 사용된다.
+
 ```
 <c:forEach var="i" begin="1" end="10" step="1">
 	${i }&nbsp;
 </c:forEach>
 ```
+
 #### (3).2 foreach 속성
 - ${status.current}    <!- 현재 아이템 ->
  
