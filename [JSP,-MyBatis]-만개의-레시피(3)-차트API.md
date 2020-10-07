@@ -45,3 +45,10 @@
 ## DAO.java
 - sql결과값 받기
 - for문 돌려서 값 넣기?
+
+## Model.java
+- chefListData request에 결과값 담기
+```java
+List<ChefVO> cList=RecipeDAO.chefRecipeCount();
+request.setAttribute("cList", cList);
+```
