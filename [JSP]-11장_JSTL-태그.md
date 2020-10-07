@@ -62,7 +62,22 @@
 	${i }&nbsp;
 </c:forEach>
 ```
-
+#### (3).2 foreach 속성
+- ${status.current}    <!- 현재 아이템 ->
+ 
+- ${status.index}        <!- 0 부터의 순서 ->
+ 
+- ${status.count}        <!- 1 부터의 순서 ->
+ 
+- ${status.first}        <!- 현재 루프가 처음인지 반환 ->
+ 
+- ${status.last}        <!- 현재 루프가 마지막인지 반환 ->
+ 
+- ${status.begin}        <!- 시작 값 ->
+ 
+- ${status.end}        <!- 끝 값 ->
+ 
+- ${status.step}        <!- 증가 값 ->
 
 #### (4) ```<c:forTokens var="s" values="red,green,blue,black,yellow" delims=",">```
 - values : 자를 문자열
