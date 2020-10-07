@@ -90,6 +90,37 @@
 - ```<c:choose>```
 - ```<c:redirect>```
 
+#### 4. 출력
+#### 4.1 ```<c:out value="">```
+- 출력용이다.
+
+## format
+#### 1. 날짜변환 : ```<fmt:formatDate value="변경될 날짜 데이터" pattern="">```
+- 년도 : yyyy
+- 월 : M , MM
+- 일 : dd
+- 시간 : hh
+- 분 : mm
+- 초 : ss
+
+#### 2. 숫자변환 : ```<fmt:formatNumber value="변경할 숫자" pattern="00,000">```
+- 오라클에서는 숫자 패턴에 9를 사용하는 반면, 자바에서는 0을 사용한다.
+
+#### 3. function(fn) : String메소드 호출
+- 종류 : 
+length(), 
+substring(), 
+split(), 
+toUpperCase(), 
+toLowerCase(), 
+replace(), 
+indexOf(), 
+startsWith(), 
+endsWith()
+
+- 사용 예시
+${fn:length("abcdefg")}
+${fn:substring()}
 
 ## EL에서 사용하는 연산자 
 - 제어문(조건문) 사용 시에 필요하다.
@@ -210,4 +241,3 @@ ${msg1+=msg2 }
 </c:forEach>
 ```
 
-## format
