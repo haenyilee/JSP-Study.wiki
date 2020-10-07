@@ -1,6 +1,6 @@
 ## google visualization
 - Chart-gallery : https://developers.google.com/chart/interactive/docs/gallery
-- 3d pie chart
+- 3d pie chart : https://developers.google.com/chart/interactive/docs/gallery/piechart#making-a-3d-pie-chart
 
 
 ## chef.jsp
