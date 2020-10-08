@@ -29,7 +29,8 @@ public class Controller extends HttpServlet {
 - [GenericServelt] - init() 체크
 
 
-#### (참고) mapper.xml 대신 Mapper.java(interface)에서 어노테이션 사용하기
+#### mapper.xml 대신 Mapper.java(interface)에서 어노테이션 사용하기
+- 참고 : [MyBatis Mapper 인터페이스](https://bigstupid.tistory.com/23)
 - 어노테이션은 if문 추가라고 생각할 수 있다. 
 ```java
 package com.sist.dao;
@@ -49,3 +50,14 @@ public interface Mapper {
 
 - 인터페이스 : 클래스에 공통되는 부분을 하나로 묶어 서로 다른 클래스를 연결하는 것이다. 
 - 일반 변수를 묶을 때는 배열을 사용한다.
+
+#### 인터페이스
+```JAVA
+class A implements I
+```
+- `A a=new A();`도 가능하고 `I i=new A();`도 가능하다.
+- 관련된 여러 개 클래스를 통합할 때 필요한 것이 인터페이스이다. 
+- 기능은 없지만 설정만 해주기 때문에 리모콘에 비유된다. 
+- 인터페이스의 단점은 기능 추가가 어렵다는 점이다. 
+  - 그래서 스프링의 POJO (Adapter패턴)을 사용하게 된다. 
+  - 참고 : [[구조패턴] Adapter Pattern](https://readystory.tistory.com/125)
