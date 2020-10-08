@@ -5,6 +5,17 @@
 - Model과 View는 항상 Controller를 거쳐야 한다.
 - Model과 View의 갯수는 일치해야 한다. 
 
+## MV구조와 다른점
+- JSP에 작성했던 아래의 자바코딩이
+```JSP
+<%
+    String no=request.getParameter("no");
+    BoardDAO dao=new BoardDAO();
+    BoardVO vo=dao.boardUpdateData(Integer.parseInt(no));
+%>
+```
+- Model.java파일로 대체된다.
+
 ## Model 1 vs Model 2
 ![model 1 vs model 2](https://img1.daumcdn.net/thumb/R720x0.q80/?scode=mtistory2&fname=http%3A%2F%2Fcfile21.uf.tistory.com%2Fimage%2F25538C3959703C862C0BDD)
 
