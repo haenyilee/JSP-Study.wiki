@@ -29,9 +29,9 @@ public class Controller extends HttpServlet {
 - [GenericServelt] - init() 체크
 
 
-#### mapper.xml 대신 Mapper.java(interface)에서 어노테이션 사용하기
+#### mapper.xml 대신 Mapper.java(interface)에서 어노테이션 사용할 수도 있다.
 - 참고 : [MyBatis Mapper 인터페이스](https://bigstupid.tistory.com/23)
-- 어노테이션은 if문 추가라고 생각할 수 있다. 
+- 코딩으로 구현하면 아래와 같다.
 ```java
 package com.sist.dao;
 
