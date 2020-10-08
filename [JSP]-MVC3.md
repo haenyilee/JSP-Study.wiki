@@ -108,7 +108,7 @@ public class Controller extends HttpServlet {
 
 
 #### 사용자가 보낸 값 확인하기
-- URL 중에서 URI받아와서 `/`부터 `.do`앞 부분까지만 substring한다.
+- URL 중에서 URI받아온다.
   - URL를 읽어오는 메서드 : `getRequestURI()`
     - `http://localhost/mvc/Controller?cmd=list`처럼 `?`가 있어도 그 뒷부분은 읽어오지 않는다.
     - request에 담겨서 받아지는 값이기 때문이다. 
@@ -154,4 +154,65 @@ String cmd=request.getRequestURI();
   	<servlet-name>mvc</servlet-name>
   	<url-pattern>*.do</url-pattern>
   </servlet-mapping>
+```
+
+## Controller.java
+
+- `/`부터 `.do`앞 부분까지만 substring하기
+  - 사용자가 요청한 요청내용을 확인하기 위함이다.
+  - `getContextPath()`의 메소드 (출처:[getContextPath](https://chogoon.tistory.com/entry/requestgetContextPath%EC%99%80-requestgetRequestURI%EC%9D%98-%EC%B0%A8%EC%9D%B4))
+    - `request.getContextPath()`는 프로젝트 path만 얻어온다.
+      - 요청 : http://localhost/ZESTINE/test.jsp 경우 → /ZESTINE 경로만 얻는다
+    - `request.getRequestURI()`는 프로젝트와 파일 경로까지 얻어온다.
+      - 요청 : http://localhost/ZESTINE/test.jsp 경우 → /ZESTINE/test.jsp 까지 얻어온다.
+
+```java
+String cmd=request.getRequestURI();
+```
+
+
+- 클래스 찾기 시작하기
+```java
+Model model=(Model)clsMap.get(cmd);
+```
+
+- 요청 처리하기
+  - request안에 결과값을 실어줬기 때문에 JSP로 전송이 가능하다.
+  - `handlerRequest()`
+    - 스프링에서 사용자 요청 처리할 때 사용하는 메서드이다. 
+    - `HttpServletRequest request` 매개 변수를 넣으면 `"board/list.jsp";`을 반환한다?
+```java
+String jsp= model.handlerRequest(request);
+```
+
+- JSP로 전송하기
+  - `RequestDispatcher`
+  - `forward()`
+
+  - (출처 : [RequestDispatcher로 forward() 하기](https://dololak.tistory.com/502) )
+```java
+RequestDispatcher rd=request.getRequestDispatcher(jsp);
+rd.forward(request, response);
+```
+
+
+## ListModel.java
+- 리스트에 값 넣어서 `board/list.jsp`로 넘겨주기
+```java
+public class ListModel implements Model{
+
+	@Override
+	public String handlerRequest(HttpServletRequest request) {
+		List<String> list=new ArrayList<String>();
+		list.add("홍길동1");
+		list.add("홍길동2");
+		list.add("홍길동3");
+		list.add("홍길동4");
+		list.add("홍길동5");
+		request.setAttribute("list", list);
+		return "board/list.jsp";
+	}
+
+
+}
 ```
