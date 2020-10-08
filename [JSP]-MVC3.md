@@ -1,6 +1,44 @@
+
+## URI
+- 방법1 : http://localhost/mvc/(list).do
+- 방법2 : http://localhost/mvc/Controller?cmd=list
+
+
+## MVC구조의 request 전송과정
+![](https://img1.daumcdn.net/thumb/R720x0.q80/?scode=mtistory2&fname=http%3A%2F%2Fcfile6.uf.tistory.com%2Fimage%2F2405DC46577868AF13E0FE)
+  - 클라이언트 : request요청
+  - Controller : request 전달
+  - Model (↔ DAO) : 결과값을 request에 담음
+  - Controller : request 결과값
+  - JSP : request 출력
+  - JSP : 요청
+  - Controller
+  - Model : 요청처리
+  - Controller : 결과값
+  - JSP 출력
+
+
 ## web.xml
 - 톰캣이 읽어가는 부분이다. 
 - Servlet(= Controller)을 등록할 때 사용한다.
+- Servlet 등록하기
+  - 메모리 할당하기
+  - `map.put("mvc",com.sist.controller.Controller)`와 같은 코딩이라고 볼 수 있다. 
+```xml
+  <servlet>
+  	<servlet-name>mvc</servlet-name>
+  	<servlet-class>com.sist.controller.Controller</servlet-class>
+  </servlet>
+```
+
+- URI 패턴 지정하기
+  - `http://localhost/mvc/(list).do` 형식으로 코딩하려면 `*.do`를 설정하면 된다.
+```xml
+  <servlet-mapping>
+  	<servlet-name>mvc</servlet-name>
+  	<url-pattern>*.do</url-pattern>
+  </servlet-mapping>
+```
 
 
 #### web.xml없이 코딩하려면?
@@ -22,14 +60,8 @@ public class Controller extends HttpServlet {
 	}    
 ```
 
-
-## controller.java (Servlet)
-- [Soure] - [Override/Implement Methods]
-- [HttpServlet] - service() 체크
-- [GenericServelt] - init() 체크
-
-
-#### mapper.xml 대신 Mapper.java(interface)에서 어노테이션 사용할 수도 있다.
+#### mapper.xml 없이 코딩하려면?
+- Mapper.java(interface)에서 어노테이션 사용하면 된다.
 - 참고 : [MyBatis Mapper 인터페이스](https://bigstupid.tistory.com/23)
 - 코딩으로 구현하면 아래와 같다.
 ```java
@@ -62,7 +94,16 @@ class A implements I
   - 그래서 스프링의 POJO (Adapter패턴)을 사용하게 된다. 
   - 참고 : [[구조패턴] Adapter Pattern](https://readystory.tistory.com/125)
 
+
+
 ## Controller.java (Servlet)
+- 서블릿 파일 제작
+- 필요한 메서드 Override
+  - [Soure] - [Override/Implement Methods]
+  - [HttpServlet] - service() 체크
+  - [GenericServelt] - init() 체크
+
+
 - import 추가
 ```java
 import java.util.*;
@@ -71,21 +112,21 @@ import com.sist.model.*;
 
 #### Model과 View 매칭시키기
 - 예를 들어 `ListModel.java`와 `list.jsp`를 매칭시키는 클래스를 제작하는 과정이다.
-- 클라이언트가 Controller에 요청을 하면, 요청을 처리할 Model클래스를 찾는 것이 첫 번째이다. 
-  - Controller는 어떤 요청인지 알 수 없기 때문에, 인식할 수 있도록 명령을 내려줘야 한다.
+- 클라이언트가 Controller에 어떤 페이지를 요청하면, 요청을 처리할 Model클래스를 찾는 것이 첫 번째 일이다.
+  - Controller는 어떤 요청인지 알 수 없기 때문에, 인식할 수 있도록 명령을 내려줘야 하기 때문에 이 과정이 필요하다.
 - Model정보와 View정보를 매칭해서 저장할 수 있는 구조인 Map에 값을 넣는다.
-  - `void init(ServletConfig config) throws ServletException;`
-    - 서블릿 컨테이너는 서블릿 객체가 생성된 후, 단 한번 init() 메소드를 호출한다.
+  - `init()`메소드에서 실행한다.
+    - 서블릿 컨테이너는 서블릿 객체가 생성된 후, 단 한번만 init() 메소드를 호출한다.
+    - new를 사용하면 계속 새로운 메모리가 생성되고 회수(GB)가 바로바로 되지 않기 때문에 버벅인다. 
+    - 싱글턴 패턴을 이용하면 값을 딱 한 번만 생성하지 때문에 메모리를 효율적으로 사용할 수 있다. 
+
     - 서블릿은 init() 메소드가 완료되어야 서비스할 수 있다. 
-    - init() 메소드 완료 전의 요청은 블록킹된다.
+      - init() 메소드 완료 전의 요청은 블록킹된다.
     - init() 메소드가 호출될 때 ServletConfig 인터페이스 타입의 객체를 매개변수로 전달받는데, <br> 
 만약 web.xml 에서 서블릿 초기화 파라미터를 설정했다면, <br> 
 전달받은 ServletConfig 에는 web.xml에서 설정했던 서블릿 초기화 파라미터 정보를 가지고 있게 된다.
     - 초기화 파라미터가 있다면 init() 메소드에 서블릿의 초기화 작업을 수행하는 코드가 있어야 할 것이다.
     - 출처 : [Servlet인터페이스](https://cofs.tistory.com/48)
-
-- new를 사용하면 계속 새로운 메모리가 생성되고 회수(GB)가 바로바로 되지 않기 때문에 버벅인다. 
-  - 싱글턴 패턴을 이용하면 값을 딱 한 번만 생성하지 때문에 메모리를 효율적으로 사용할 수 있다. 
 
 ```java
 public class Controller extends HttpServlet {
@@ -109,54 +150,12 @@ public class Controller extends HttpServlet {
 
 #### 사용자가 보낸 값 확인하기
 - URL 중에서 URI받아온다.
-  - URL를 읽어오는 메서드 : `getRequestURI()`
-    - `http://localhost/mvc/Controller?cmd=list`처럼 `?`가 있어도 그 뒷부분은 읽어오지 않는다.
+  - URI 읽어오는 메서드 : `getRequestURI()`
+    - `http://localhost/mvc/Controller?cmd=list`처럼 `?`뒷부분은 읽어오지 않는다.
     - request에 담겨서 받아지는 값이기 때문이다. 
 ```
 String cmd=request.getRequestURI();
 ```
-
-####
-- 방법1 : http://localhost/mvc/(list).do
-  - (list)를 잘라서 가져오면 
-- 방법2 : http://localhost/mvc/Controller?cmd=list
-
-#### 전송과정
-![](https://img1.daumcdn.net/thumb/R720x0.q80/?scode=mtistory2&fname=http%3A%2F%2Fcfile6.uf.tistory.com%2Fimage%2F2405DC46577868AF13E0FE)
-  - 클라이언트 : request요청
-  - Controller : request 전달
-  - Model (↔ DAO) : 결과값을 request에 담음
-  - Controller : request 결과값
-  - JSP : request 출력
-  - JSP : 요청
-  - Controller
-  - Model : 요청처리
-  - Controller : 결과값
-  - JSP 출력
-
-
-## web.xml 
-- Servlet 등록하기
-
-- 메모리 할당하기
-  - `map.put("mvc",com.sist.controller.Controller)`와 같은 코딩이라고 볼 수 있다. 
-```xml
-  <servlet>
-  	<servlet-name>mvc</servlet-name>
-  	<servlet-class>com.sist.controller.Controller</servlet-class>
-  </servlet>
-```
-
-- URI 패턴 지정하기
-  - `http://localhost/mvc/(list).do` 형식으로 코딩하려면 `*.do`를 설정하면 된다.
-```xml
-  <servlet-mapping>
-  	<servlet-name>mvc</servlet-name>
-  	<url-pattern>*.do</url-pattern>
-  </servlet-mapping>
-```
-
-## Controller.java
 
 - `/`부터 `.do`앞 부분까지만 substring하기
   - 사용자가 요청한 요청내용을 확인하기 위함이다.
@@ -216,3 +215,5 @@ public class ListModel implements Model{
 
 }
 ```
+
+## Controller.java (Servlet)에서 구동하기
