@@ -162,3 +162,16 @@ public void execute(HttpServletRequest request)
 2. `service()` 메소드에서 request값 받기
 3. request값을 JSP(View)로 전송하기
 - RequestDispatcher로 dispatch(배달)한다.
+
+
+## Controller에서 URI를 받는 방식
+- <url-pattern>/Controller</url-pattern>로 설정한 뒤, 
+Controller에서 IF문을 돌려서 URI값을 받아올 수도 있지만, 소스량이 늘어난다면 계속해서 If문을 추가하는 것은 비효율적이다. 
+- 그래서 <url-pattern>*.do</url-pattern>로 설정한 뒤 해시맵으로 값을 받는 편이 유지보수가 편리하다.
+
+```note
+** 스프링의 필요성 **
+- 하나의 클래스에 많은 메소드를 모아둬서 결합도(의존성)을 낮춘다.
+- LooseComplition
+- 한 클래스에서 오류났을 때 다른 클래스에서도 연쇄적으로 오류가 발생하면 <br> 각 클래스를 일일히 찾아서 수정해야 하기 때문에 유지보수가 어렵다.
+```
