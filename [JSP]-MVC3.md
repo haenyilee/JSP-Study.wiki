@@ -61,3 +61,19 @@ class A implements I
 - 인터페이스의 단점은 기능 추가가 어렵다는 점이다. 
   - 그래서 스프링의 POJO (Adapter패턴)을 사용하게 된다. 
   - 참고 : [[구조패턴] Adapter Pattern](https://readystory.tistory.com/125)
+
+## Controller.java (Servlet)
+- import 추가
+```java
+import java.util.*;
+import com.sist.model.*;
+```
+
+#### Model과 View 매칭시키기
+- 예를 들어 `ListModel.java`와 `list.jsp`를 매칭시키는 클래스를 제작하는 과정이다.
+- 전송과정
+  - 클라이언트 : request요청
+  - Controller : request 전달
+  - Model (↔ DAO) : 결과값을 request에 담음
+  - Controller : request 결과값
+  - JSP : request 출력
