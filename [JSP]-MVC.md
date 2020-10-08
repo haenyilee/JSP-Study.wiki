@@ -14,7 +14,7 @@
     BoardVO vo=dao.boardUpdateData(Integer.parseInt(no));
 %>
 ```
-- Model.java파일로 대체된다.
+- Controller.java파일로 대체된다.
 
 ## Model 1 vs Model 2
 ![model 1 vs model 2](https://img1.daumcdn.net/thumb/R720x0.q80/?scode=mtistory2&fname=http%3A%2F%2Fcfile21.uf.tistory.com%2Fimage%2F25538C3959703C862C0BDD)
