@@ -161,3 +161,5 @@ rd.forward(request, response);
 ```
 
 ## Controller.java 구동하기
+- 설정한 것과 같이 URL 맨 뒤에 `.do`가 붙어서 실행된다.
+- jsp 파일에서 구동하면 URL 맨 뒤에 `.jsp`가 붙어서 실행된다. 
