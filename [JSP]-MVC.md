@@ -125,9 +125,9 @@
   </servlet-mapping>
 ```
 - MVC에서는 Controller를 찾아야 결과값을 받을 수 있기 때문에 이를 찾는 과정이 중요하다.
-- `.do`를 확장자를 주면 Controller를 찾을 수 있다.
-- MVC구조에서는 URL주소가 반드시 `*.do`로 끝나기 때문이다.
-  - list.jsp를 찾기 위해서는 list.do 라는 URL 주소를 찾으면 된다.
+- 다른 서블릿과 URL 충돌을 막기 위해 `.do`를 확장자를 주면 Controller를 찾을 수 있다.
+- MVC구조에서는 URL주소가 주로 `*.do`로 끝난다.
+  - list.jsp찾기 위해서는 list.do 라는 URL 주소를 찾으면 된다.
   - find.jsp를 찾기 위해서는 find.do 라는 URL 주소를 찾으면 된다.
 - `<url-pattern>` 뒤에 올 수 있는 확장자는 사용자가 지정할 수 있다.
   - 보통 회사 명칭을 많이 준다. (ex. *.naver , *.daum)
