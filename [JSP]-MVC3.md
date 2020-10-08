@@ -157,7 +157,7 @@ public class Controller extends HttpServlet {
 String cmd=request.getRequestURI();
 ```
 
-- `/`부터 `.do`앞 부분까지만 substring하기
+- URI에서 `/`부터 `.do`앞 부분까지만 substring하기
   - 사용자가 요청한 요청내용을 확인하기 위함이다.
   - `getContextPath()`의 메소드 (출처:[getContextPath](https://chogoon.tistory.com/entry/requestgetContextPath%EC%99%80-requestgetRequestURI%EC%9D%98-%EC%B0%A8%EC%9D%B4))
     - `request.getContextPath()`는 프로젝트 path만 얻어온다.
