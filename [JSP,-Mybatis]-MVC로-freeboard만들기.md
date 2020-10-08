@@ -92,7 +92,7 @@ private Map clsMap = new HashMap();
 ```
 
 ## Controller.java
-- 클래스 찾아서 URI에 jsp 이름 매칭하기
+- URI에 jsp 이름 매칭하기
   - 앞서 해시맵에 등록해둔 key를 찾는 과정이다.
   - URI는 URL에서 앞의 서버 정보를 제외한 것이다.
 ```java
@@ -104,5 +104,60 @@ protected void service(HttpServletRequest request, HttpServletResponse response)
 }
 ```
 
+- model, java.util import하기
+```java
+import java.util.*;
+import com.sist.model.*;
+```
+
+- 클래스 찾기
+```java
+Model model =(Model) clsMap.get(cmd);
+```
+
 - 클래스를 찾아서 메소드 호출 후 기능(요청사항) 처리하기
+```java
+
+String jsp=model.execute(request);
+
+```
+
 - request에 값을 담아서 JSP로 전송하기
+```java
+RequestDispatcher rd= request.getRequestDispatcher(jsp);
+rd.forward(request, response);
+```
+
+
+## ListModel.java
+- list.jsp에 msg라는 키에 "게시판 목록"이라는 문자열을 매칭해서 request에 실어서 넘겨준다. 
+  - `request.setAttribute("msg","게시판 목록");` : request에 값을 실어주기
+  - `return "board/list.jsp";` : 받는 쪽 설정
+```java
+@Override
+	public String execute(HttpServletRequest request) {
+		request.setAttribute("msg","게시판 목록");
+		return "board/list.jsp";
+	}
+```
+
+## 모델이 추가된다면?
+- Model.java제작해서 JSP에 값을 넣어 보내준다. 
+- jsp(View)에서 Model이 넘겨준 값을 받는다
+- Controller에 추가된 Model 정보를 작성한다.
+```java
+	String[] strCmd= {
+			"list",
+			"detail",
+			"insert",
+			"update"
+	};
+	String[] strClass= {
+			"com.sist.model.ListModel",
+			"com.sist.model.DetailModel",
+			"com.sist.model.InsertModel",
+			"com.sist.model.UpdateModel"
+	};
+```
+
+## Controller.java 구동하기
