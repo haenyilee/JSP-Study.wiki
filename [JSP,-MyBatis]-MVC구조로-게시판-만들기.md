@@ -14,8 +14,8 @@
 
 ### Controller 제작
 - 서블릿으로 제작한다.
-- 사용하는 메서드
-- 1) init() : 메모리할당(생성자 호출)이 되면, 파일 읽기와 서버연결을 담당하는 메소드이다.
+- **사용하는 메서드**
+- 1. init() : 메모리할당(생성자 호출)이 되면, 파일 읽기와 서버연결을 담당하는 메소드이다.
     - xml데이터를 읽어서 map에 저장한다.
     - 프로그래머가 호출하는 것이 아닌 시스템에 의해서 자동 호출되는 Callback함수이다.
 
@@ -24,11 +24,11 @@
 자바에서는 Callback함수을 프로그래머가 만드는 기능이 없기 때문에, 반드시 호출을 해줘야 한다.
 ```
 
-  - 2) service() : 사용자가 요청이 들어오면, 처리하는 메소드이다.
+  - 2. service() : 사용자가 요청이 들어오면, 처리하는 메소드이다.
     - doGet과 doPost의 내용이 동일하기 때문에, 둘을 동시에 처리하는 service메소드를 사용한다.
     - 프로그래머가 호출하는 것이 아닌 시스템에 의해서 자동 호출되는 Callback함수이다.
 
-  - 3) destroy() : 할당된 메모리를 회수하는 메소드이다.
+  - 3. destroy() : 할당된 메모리를 회수하는 메소드이다.
     - 새로고침과 화면이동을 하면 destroy 메소드가 호출되어 메모리가 회수된다.
     - 다시 원상복귀되는 것은 기존 메모리가 호출되는 것(new)이 아닌 새로운 서블릿과 JSP를 생성하는 것이다.
     - 프로그래머가 호출하는 것이 아닌 시스템에 의해서 자동 호출되는 Callback함수이다.
@@ -67,8 +67,8 @@ public class Controller extends HttpServlet {
 - 모델과 뷰를 매칭하는 역할을 수행한다.
   - 연결해야 하는 모델과 뷰가 무엇인지 알고 있다.
   - list.do라는 요청이 들어오면 ListModel을 찾고 list.jsp를 전송해준다.
--  Controller의 기능 
-  - 1) 요청을 받는다.
+-  **Controller의 기능**
+  - 1. 요청을 받는다.
 
 ```java
 String cmd=request.getRequestURI();
@@ -76,25 +76,25 @@ String cmd=request.getRequestURI();
 ```
 
 
-  - 2) 모델을 찾는다.
+  - 2. 모델을 찾는다.
 
 ```java
 List Model
 ```
 
-  - 3) 모델에서 넘겨준 결과값을 request, session에 담는다.
+  - 3. 모델에서 넘겨준 결과값을 request, session에 담는다.
 
 ```java
 request.setAttribute()
 ```
 
-  - 4) JSP를 찾아서 request, session을 넘겨준다.
+  - 4. JSP를 찾아서 request, session을 넘겨준다.
 
 ```java
 forward(request,response)
 ```
 
-- xml파싱해서 읽는 과정
+- **xml파싱해서 읽는 과정**
 
 
   - 모델 클래스 저장하기
@@ -148,14 +148,14 @@ forward(request,response)
 
   - map으로 저장하기
 
-- 사용자 요청 시, 처리되는 과정
-  - 1) 사용자 요청을 받기
+- **사용자 요청 시, 처리되는 과정**
+- 1. 사용자 요청을 받기
 
 ```java
 String cmd=request.getRequestURI();
 ```
 
-  - 2) Model클래스 받기 : clsMap에 저장된 클래스를 찾아주기
+  - 2. Model클래스 받기 : clsMap에 저장된 클래스를 찾아주기
     - ContextPath : `http://localhost/20201012-MVC1/*.do` 에서 `http://localhost/20201012-MVC1` 부분
 
 ```java
@@ -163,18 +163,18 @@ cmd=cmd.substring(request.getContextPath().length()+1);
 Model model=(Model)clsMap.get(cmd);
 ```
 
-  - 3) Model을 통해서 요청 처리하기 >> 결과값을  request,session에 담기
+  - 3. Model을 통해서 요청 처리하기 >> 결과값을  request,session에 담기
 
 ```java
 String jsp=model.handlerRequest(request);
 ```
 
-  - 4) JSP파일 찾기
+  - 4. JSP파일 찾기
 
 ```java
 ```
 
-  - 5) JSP로 request 전송하기
+  - 5. JSP로 request 전송하기
     - RequestDispatcher : request를 해당 JSP로 전송하는 클래스
 
 ```java
