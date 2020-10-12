@@ -120,39 +120,3 @@ return "board/list.jsp";
 ### View
 
 
-
-## 3. 글 상세보기 기능
-
-### Model
-### Controller
-### applicationContext.xml
-
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<beans>
-	<bean id="list.do" class="com.sist.model.ListModel"/>
-	<bean id="detail.do" class="com.sist.model.DetailModel"/>
-</beans>
-```
-
-
-### View
-
-
-## 4. 새글 작성 기능
-
-### Model
-### Controller
-### applicationContext.xml
-
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<beans>
-	<bean id="list.do" class="com.sist.model.ListModel"/>
-	<bean id="detail.do" class="com.sist.model.DetailModel"/>
-	<bean id="insert.do" class="com.sist.model.InsertModel"/>
-</beans>
-```
-
-
-### View
