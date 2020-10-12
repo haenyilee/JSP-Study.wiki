@@ -15,7 +15,7 @@
 ### Controller 제작
 - 서블릿으로 제작한다.
 - 사용하는 메서드
-  - 1) init() : 메모리할당(생성자 호출)이 되면, 파일 읽기와 서버연결을 담당하는 메소드이다.
+- 1) init() : 메모리할당(생성자 호출)이 되면, 파일 읽기와 서버연결을 담당하는 메소드이다.
     - xml데이터를 읽어서 map에 저장한다.
     - 프로그래머가 호출하는 것이 아닌 시스템에 의해서 자동 호출되는 Callback함수이다.
 
@@ -271,3 +271,54 @@ Reader reader= Resources.getResourceAsReader("Config.xml");
 
 ### mapper.xml (Mybatis)
 
+## 2. 처음 실행하는 화면 설정하기
+
+### view
+- index.jsp 만들기
+
+```jsp
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+
+</body>
+</html>
+```
+
+- list.do로 이동하는 스크립트 작성하기
+
+```jsp
+<script type="text/javascript">
+location.href="list.do";
+</script>
+```
+
+- 자바 코딩으로 구현하면 아래와 같음
+
+```jsp
+<%
+	response.sendRedirect("list.do");
+
+%> 
+```
+
+### web.xml
+- welcom-file에 index.jsp 등록하기
+
+```jsp
+  <welcome-file-list>
+    <welcome-file>index.html</welcome-file>
+    <welcome-file>index.htm</welcome-file>
+    <welcome-file>index.jsp</welcome-file>
+    <welcome-file>default.html</welcome-file>
+    <welcome-file>default.htm</welcome-file>
+    <welcome-file>default.jsp</welcome-file>
+    <welcome-file>main.jsp</welcome-file>
+  </welcome-file-list>
+```
