@@ -2,7 +2,21 @@
 
 ## 1. 공통모듈 제작하기
 
-### [Model] 제작
+### [Model] 인터페이스
+
+```java
+package com.sist.model;
+
+import javax.servlet.http.HttpServletRequest;
+
+public interface Model {
+	
+	public String handlerRequest(HttpServletRequest request);
+
+}
+```
+
+
 - 요청 처리를 위해서는 확장(재사용)이 필요하기 때문에 일반 자바로 제작한다.
 - 모든 기능의 Model이 사용할 인터페이스 파일을 제작한다.
 - `HttpServletRequest` : 톰캣 메소드
@@ -16,15 +30,6 @@
 
 
 ### [applicationContext.xml]
-- Model클래스를 등록하고, Controller가 찾아서 요청 처리가 가능하게 만드는 파일이다.
-  - list.do와 ListModel클래스를 찾을 수 있게 만드는 매칭 기능을 담당한다.
-
-- 자바로 구현했을 시, 아래 코딩과 같다.
-
-```java
-map.put("list",new ListModel())
-```
-
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -44,6 +49,18 @@ map.put("list",new ListModel())
    -->
 </beans>
 ```
+
+- Model클래스를 등록하고, Controller가 찾아서 요청 처리가 가능하게 만드는 파일이다.
+  - list.do와 ListModel클래스를 찾을 수 있게 만드는 매칭 기능을 담당한다.
+
+- 자바로 구현했을 시, 아래 코딩과 같다.
+
+```java
+map.put("list",new ListModel())
+```
+
+
+
 
 
 
@@ -295,46 +312,69 @@ String jsp=model.handlerRequest(request);
 
 
 ### [View] 제작
-- JSP파일로 
+- Model과 매칭되는 JSP파일이다.
 - 요청 처리된 결과값을 출력한다.
 
 ### [VO]
 
-### [DAO]
+```JAVA
+package com.sist.dao;
 
-- 파서기
-  - SqlSessionFactory : 
+import java.util.*;
 
-```java
-private static SqlSessionFactory ssf;
+public class BoardVO {
+	private int no;
+	private String name;
+	private String subject;
+	private String content;
+	private String pwd;
+	private Date regdate;
+	private int hit;
+	public int getNo() {
+		return no;
+	}
+	public void setNo(int no) {
+		this.no = no;
+	}
+	public String getName() {
+		return name;
+	}
+	public void setName(String name) {
+		this.name = name;
+	}
+	public String getSubject() {
+		return subject;
+	}
+	public void setSubject(String subject) {
+		this.subject = subject;
+	}
+	public String getContent() {
+		return content;
+	}
+	public void setContent(String content) {
+		this.content = content;
+	}
+	public String getPwd() {
+		return pwd;
+	}
+	public void setPwd(String pwd) {
+		this.pwd = pwd;
+	}
+	public Date getRegdate() {
+		return regdate;
+	}
+	public void setRegdate(Date regdate) {
+		this.regdate = regdate;
+	}
+	public int getHit() {
+		return hit;
+	}
+	public void setHit(int hit) {
+		this.hit = hit;
+	}
+	
+}
 ```
-
-
-```note
-### 초기화 블록
-- static{} : static
-- {} : instance
-```
-
-```tip
-- Mybatis는 예외처리 안해도 컴파일 오류가 아니다. 
-- IO는 파일경로 , 파일명이 틀릴 경우에 컴파일 에러이기 때문에 반드시 예외처리를 해야한다.
-```
-
-
-- Config.xml 파일 읽어오기
-
-```java
-Reader reader= Resources.getResourceAsReader("Config.xml");
-```
-
-```note
-- classpath : 자동으로 인식하는 경로
-- Mybatis와 Spring의 classpath는 src이다.
-```
-
-- xml 파싱하기
-  - SqlSessionFactoryBuilder : 
 
 ### [Config.xml]
 
@@ -388,6 +428,44 @@ password=happy
 <mapper namespace="com.sist.dao.board-mapper">
 </mapper>
 ```
+
+### [DAO]
+
+- 파서기
+  - SqlSessionFactory : 
+
+```java
+private static SqlSessionFactory ssf;
+```
+
+
+```note
+### 초기화 블록
+- static{} : static
+- {} : instance
+```
+
+```tip
+- Mybatis는 예외처리 안해도 컴파일 오류가 아니다. 
+- IO는 파일경로 , 파일명이 틀릴 경우에 컴파일 에러이기 때문에 반드시 예외처리를 해야한다.
+```
+
+
+- Config.xml 파일 읽어오기
+
+```java
+Reader reader= Resources.getResourceAsReader("Config.xml");
+```
+
+```note
+- classpath : 자동으로 인식하는 경로
+- Mybatis와 Spring의 classpath는 src이다.
+```
+
+- xml 파싱하기
+  - SqlSessionFactoryBuilder : 
+
+
 
 
 
