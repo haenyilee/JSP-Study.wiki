@@ -5,7 +5,7 @@ sort:
 # MVC구조로 게시판 만들기 (3) 상세보기
 
 
-### applicationContext.xml
+## applicationContext.xml
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -16,8 +16,6 @@ sort:
 ```
 
 
-
-### View
 
 ## [mapper] : board-mapper.xml
 
