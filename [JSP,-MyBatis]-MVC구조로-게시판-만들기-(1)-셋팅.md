@@ -309,7 +309,9 @@ location.href="list.do";
 ```
 
 ### web.xml
-- welcom-file에 index.jsp 등록하기
+- welcome-file에 index.jsp 등록하기
+  - `<welcome-file>` : url 주소에 파일명 없이 자동 실행 가능하게 만들어 주는 태그이다.
+  - 프로젝트를 실행하자마자 출력되는 페이지를 등록하려면 아래 태그에 원하는 파일명을 추가해주면 된다.
 
 ```jsp
   <welcome-file-list>
