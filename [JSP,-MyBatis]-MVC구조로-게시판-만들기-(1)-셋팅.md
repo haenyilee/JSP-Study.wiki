@@ -177,9 +177,31 @@ String jsp=model.handlerRequest(request);
   - 5. JSP로 request 전송하기
     - RequestDispatcher : request를 해당 JSP로 전송하는 클래스
 
+```note
+### 화면을 이동하는 방법
+1. sendredirect : request가 초기화되는 상태이다.
+
+`return "redirect:list.do";`
+
+2. forward : request를 전송하기 때문에, jsp에서 request에 담은 데이터를 받아서 출력할 수 있다.
+
+`return "board/list.jsp";`
+
+```
+
+
+
+
 ```java
-RequestDispatcher rd=request.getRequestDispatcher(jsp);
-rd.forward(request, response);
+		if(jsp.startsWith("redirect"))
+		{
+			response.sendRedirect(jsp.substring(jsp.indexOf(":")+1));
+		}
+		else
+		{
+			RequestDispatcher rd=request.getRequestDispatcher(jsp);
+			rd.forward(request, response);
+		}
 ```
 
 ### applicationContext.xml
