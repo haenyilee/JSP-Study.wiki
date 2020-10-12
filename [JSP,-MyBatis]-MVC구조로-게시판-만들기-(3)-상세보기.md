@@ -5,6 +5,20 @@ sort:
 # MVC구조로 게시판 만들기 (3) 상세보기
 
 
+### applicationContext.xml
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<beans>
+	<bean id="list.do" class="com.sist.model.ListModel"/>
+	<bean id="detail.do" class="com.sist.model.DetailModel"/>
+</beans>
+```
+
+
+
+### View
+
 ## [mapper] : board-mapper.xml
 
 ```tip
