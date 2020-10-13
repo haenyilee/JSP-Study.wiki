@@ -29,6 +29,7 @@ servercore > tmp1 > work > catalina >
 #### 영화목록, 극장정보
 - 기능별 메소드 만들기
 - request에 값 담아서 jsp파일로 보내기
+
 ```java
 package com.sist.model;
 
@@ -47,6 +48,7 @@ public class ReservModel {
 	}
 
 }
+```
 
 ## [Controller]
 ## RequestMapping
