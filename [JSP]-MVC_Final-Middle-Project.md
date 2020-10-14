@@ -22,5 +22,22 @@ sort:
 
 ## [View]
 
+### [main.jsp]
+- 템플릿 적용 및 수정
+  - 템플릿 주소 : https://www.w3schools.com/bootstrap/tryit.asp?filename=trybs_theme_company_complete_animation
+- 부분별로 include하기 위해서는 개별 jsp파일을 만들어 줘야한다.
+  - 기존 템플릿을 분해한 뒤, 조립하여 사용하는 것과 같다.
+
+- 조립할때는 include 액션태그를 사용한다. : `<jsp:include page="../main/footer.jsp"></jsp:include>`
+
+### [home.jsp]
+
+### [header.jsp]
+
+
+## [footer.jsp]
+
+
 ## [DAO]
 ## [mapper]
+
