@@ -29,7 +29,7 @@ private DeptVO dvo=new DeptVO();
 ```
 
 ## [Config.xml]
-- VO, mapper에 EmpVO, DeptVO 등록하기
+- VO, mapper에 EmpVO, DeptVO, emp-mapper 등록하기
 
 ## [mapper]
 
@@ -83,3 +83,8 @@ private DeptVO dvo=new DeptVO();
   - `<td>${vo.job }</td>` : 일반 데이터
   - `<td>${vo.dvo.dname }</td>` : join된 데이터
   - `{empno}`는 `getEmpno()`와 같다.
+
+
+## 실행
+- emp.jsp 실행 후, 확장자 `.do`로 변경하기
+- url : [http://localhost/20201014-MVC-MiddleProject/emp/emp.jsp](http://localhost/20201014-MVC-MiddleProject/emp/emp.jsp)
