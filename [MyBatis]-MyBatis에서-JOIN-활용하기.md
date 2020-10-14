@@ -3,6 +3,7 @@ sort: 1
 ---
 
 # Mybatis에서 JOIN 활용하기
+> EmpVO와 DeptVO의 JOIN하여 데이터를 불러오기
 
 ## [Controller]
 - Controller.jar파일로 대체한다.
@@ -10,10 +11,10 @@ sort: 1
 ## [VO]
 
 ### [EmpVO,DeptVO.java]
-> EmpVO와 DeptVO의 JOIN
+
 
 - EmpVO, DeptVO 제작
-- EmpVO안에 DeptVO를 변수로 잡고 getter/setter 만들기
+- EmpVO 클래스안에 DeptVO를 변수로 잡고 getter/setter 만들기
 
 ```java
 private DeptVO dvo=new DeptVO();
