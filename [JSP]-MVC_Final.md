@@ -31,6 +31,10 @@ sort:
 ### [web.xml]
 > 경로를 저장해둔다.
 
+- **web,xml** 만드는 법
+- 처음 프로젝트 생성할 때 만들 수 있지만, 이미 프로젝트가 생성되었다면 아래 경로로 web.xml 파일을 추가할 수 있다.
+- `JAVA EE Tools - Generate Deployment Descriptor Stub`
+
 - `DispatcherServlet`경로 저장
 - `application-context.xml`경로 저장
 - `src` 경로 저장
