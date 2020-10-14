@@ -2,9 +2,7 @@
 sort:
 --- 
 
-# MVC Middle Project
-
-## 공통 부분 설정
+# MVC Middle Project (1) 공통 모듈 설계
 
 ### [web.xml]
 - 톰캣이 찾을 수 있도록 
@@ -39,5 +37,11 @@ sort:
 
 
 ## [DAO]
+### [CreateSqlsessionFactory]
+-ssf의 getter 생성하기
+
+### [Config.xml]
+### [db.properties]
+
 ## [mapper]
 
