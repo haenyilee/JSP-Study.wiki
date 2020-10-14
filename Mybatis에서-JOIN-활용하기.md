@@ -47,6 +47,17 @@ private DeptVO dvo=new DeptVO();
 	</resultMap>
 ```
 
+- 쿼리 문장을 작성한다.
+  - `resultMap` : 테이블간의 관계가 1:N인 경우에 사용한다.
+
+```xml
+	<select id="empDeptJoinData" resultMap="empList">
+		SELECT empno,ename,job,hiredate,sal,dname,loc
+		FROM emp,dept
+		WHERE emp.deptno=dept.deptno
+	</select>
+```
+
 ## [DAO]
 
 ### [CreateSqlSessionFactory.java]
