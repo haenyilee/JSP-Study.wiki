@@ -6,6 +6,7 @@ sort:
 
 ## [Controller]
 > 모델을 찾고 뷰로 결과값을 전달한다.
+- 최대한 Spring과 같이 작동하도록 모든 과정을 자동화할 것이다.
 - Model에 있는 메소드를 찾기 위해서 Annotation을 사용한다.
   - **어노테이션을 사용하는 이유는?**
     - 자유롭다. 메소드명을 통일하지 않아도 구분명만 주면 찾을 수 있기 때문이다.
@@ -21,14 +22,89 @@ sort:
 - 메모리 할당 : `<component-scan base-pakage="com.sist.model"/>`
   - 패키지 단위로 읽기
 
+### [ComponentScan.java]
+> model 패키지에 있는 모든 모델 클래스의 경로를 저장해서 ArrayList에 담기
+- xml에 따로 모델 정보 등록할 필요 없이, 자동으로 model 경로를 읽어올 수 있도록 하는 클래스이다.
+- 패키지 안에는 `.java` 확장자만 읽어와야 한다.
+
+
+### [web.xml]
+> 경로를 저장해둔다.
+
+- `DispatcherServlet`경로 저장
+- `application-context.xml`경로 저장
+- `src` 경로 저장
+
+
 
 ### [DispatcherServlet.java]
+> Model Class를 모아서 메모리 할당하고 찾기
+
+
 #### `init` : 사용자가 요청값과 Model, View를 매칭해주는 역할을 한다.
-#### `service` : 사용자의 요청 결과값을 View로 전달하는 역할을 한다.
+- 수시로 변경되는 웹프로젝트의 경로는 web.xml에 등록해두고 값을 가져오는 것이 좋다. 
+
+#### `service` 
+> 사용자의 요청 결과값을 View로 전달하는 역할을 한다.
+
+```tip
+**실행순서**
+- cmd에 사용자 요청 uri를 받아서 리퀘스트 매핑의 value값과 일치하는지 확인한다.
+
+```
+
+
 - 톰캣에 의해 호출되어 쓰레드로 제작된다.
+- Controller는 한 개이다. 
+  - 기능마다 공유해서 사용한다.
+  - XML이 문서형 데이터베이스이기 때문에 고정시킬 내용은 XML로 주고 받는 것이 유지보수에 편하다. 
+
+
+
+- `Class.forName` : 클래스의 이름만 가지고 메모리를 할당하는 것을 'reflection'이라고 한다.
+- `Object obj=clsName.newInstance()`는 `MainModel m = new MainModel();`과 같은 코딩이다.
+  - 명시되어 있진 않지만 모든 클래스는 Object를 상속받고 있기 때문에 각기 다른 클래스를 한꺼번에 Object로 받을 수 있다.
+
+- `invoke()` : 메소드 이름 모르면 다 invoke로 호출하면 된다. 
+  - obj 가 가지고 있는 m이라는 메소드를 호출한다.
+    - obj는 MainModel이다.
+  - request가 매개변수가 된다. 
+
+- cList 는 패키지 한 개에 해당하는 것을, clsList는 전체 패키지에 대한 것을 모은 것이다.
+- componentscan : 패키지만 읽기?
+
+
+- cmd와 rm이 일치하면, sendredirect와 forward 둘 중 하나를 전송한다.
+  - forward는 request를 전송하고, sendredirect는 전송하지 않을 때 사용한다.
+
+```TIP
+- response의 두 가지 기능은 1) html 보내기 , 2) 쿠키 저장하기? 인데 둘을 동시에 시행할 수 없다. 
+- 비동기화여야 여러값을 주고받을 수 있는데, 이때 사용하는 것이 AJAX이다.
+```
+
+### [RequestMapping] 어노테이션
+
+
+
+## controller jar파일로 만들어서 Export하기
+
+
 
 ## [Model]
 > 요청 처리 결과값을 가지고 오는 역할을 한다.
+
+
+### [MainModel]
+
+## [Mode2]
+> Reserve , MyPage 기능의 Model이다.
+
+- 패키지는 application-context.xml에 등록해야 한다. 
+
+### [ReserveModel]
+### [MyPageModel]
+
+
 
 ## [DAO]
 
