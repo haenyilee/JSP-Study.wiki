@@ -1,5 +1,5 @@
 ---
-sort: 
+sort: 1
 ---
 
 # Mybatis에서 JOIN 활용하기
