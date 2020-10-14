@@ -4,6 +4,8 @@ sort:
 
 # MVC Final
 
+# 코드 : https://github.com/haenyilee/JSP-Study/tree/master/20201014-MVC_Final
+
 ## [Controller]
 > 모델을 찾고 뷰로 결과값을 전달한다.
 - 최대한 Spring과 같이 작동하도록 모든 과정을 자동화할 것이다.
