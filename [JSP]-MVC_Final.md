@@ -26,8 +26,46 @@ sort:
 
 ### [ComponentScan.java]
 > model 패키지에 있는 모든 모델 클래스의 경로를 저장해서 ArrayList에 담기
-- xml에 따로 모델 정보 등록할 필요 없이, 자동으로 model 경로를 읽어올 수 있도록 하는 클래스이다.
+- xml에 따로 모델 정보를 일일히 등록할 필요 없이, 자동으로 model 패키지 내의 파일명을 list로 저장할 수 있도록 하는 클래스이다.
+
+- **File[] files = dir.listFiles()**
+  - `File[] listFiles()` :  디렉토리의 파일목록(디렉토리 포함)을 File배열로 반환한다.
+  - `String[] list()` : 디렉토리의 파일목록(디렉토리 포함)을 String배열로 반환한다.
+  - `String[] list(FilenameFilter filter)` :  FilenameFilter인스턴스에 구현된 조건에 맞는 파일을 String배열로 반환한다.
+
 - 패키지 안에는 `.java` 확장자만 읽어와야 한다.
+ 
+
+```jsp
+package com.sist.controller;
+
+import java.util.*;
+import java.io.*;
+public class ComponentScan {
+	public List<String> fileConfig(String pack,String path)
+	{
+		List<String> list = new ArrayList<String>();
+		
+		try 
+		{
+			path=path+"\\"+pack.replace(".","\\");
+			File dir = new File(path);
+			File[] files = dir.listFiles();
+			for(File f:files)
+			{
+				String name=f.getName();
+				String ext=name.substring(name.lastIndexOf(".")+1);
+				if(ext.equals("java")) //확장자가 자바 파일만 가지고 들어온다.
+				{
+					String s=pack+"."+name.substring(0,name.lastIndexOf("."));
+					list.add(s);
+				}
+			}	
+		}catch (Exception e) {}
+		return list;
+	}
+}
+```
 
 
 ### [web.xml]
