@@ -20,12 +20,21 @@ sort:
   - 그 파일이 바로 `application-context.xml`이다.
 
 ### [application-context.xml]
+> model 패키지의 위치를 등록하기 위해 필요하다.
+- `<component-scan base-pakage="com.sist.model"/>` : model 패키지의 메모리를 할당해주는 역할을 한다.
 
-- 메모리 할당 : `<component-scan base-pakage="com.sist.model"/>`
-  - 패키지 단위로 읽기
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<beans>
+  <component-scan base-package="com.sist.model"/>
+  <component-scan base-package="com.sist.model2"/>
+</beans>
+```
+
+
 
 ### [ComponentScan.java]
-> model 패키지에 있는 모든 모델 클래스의 경로를 저장해서 ArrayList에 담기
+> model 패키지에 있는 모든 클래스명을 저장해서 ArrayList에 담기
 - xml에 따로 모델 정보를 일일히 등록할 필요 없이, 자동으로 model 패키지 내의 파일명을 list로 저장할 수 있도록 하는 클래스이다.
 
 - **File[] files = dir.listFiles()**
@@ -68,21 +77,19 @@ public class ComponentScan {
 ```
 
 
-### [web.xml]
-> 경로를 저장해둔다.
-
-- **web,xml** 만드는 법
-- 처음 프로젝트 생성할 때 만들 수 있지만, 이미 프로젝트가 생성되었다면 아래 경로로 web.xml 파일을 추가할 수 있다.
-- `JAVA EE Tools - Generate Deployment Descriptor Stub`
-
-- `DispatcherServlet`경로 저장
-- `application-context.xml`경로 저장
-- `src` 경로 저장
 
 
 
 ### [DispatcherServlet.java]
-> Model Class를 모아서 메모리 할당하고 찾기
+> Servlet Container에서 HTTP프로토콜을 통해 들어오는 모든 요청을 프레젠테이션 계층의 제일앞에 둬서 중앙집중식으로 처리해주는 프론트 컨트롤러(Front Controller)이다.
+> Front Controller는 주로 서블릿 컨테이너의 제일 앞에서 서버로 들어오는 클라이언트의 모든 요청을 받아서 처리해주는 컨트롤러인데, MVC 구조에서 함께 사용되는 패턴이다.
+
+
+- **DispatcherServlet의 등장 배경**
+- DispatcherServlet이 등장함에 따라 web.xml의 역할의 축소가 가능해졌다.
+- 기존에는 모든 서블릿에 대해 URL 매핑을 활용하기 위해서 web.xml에 일일히 등록해주어야 했지만, dispatcher-servlet이 해당 어플리케이션으로 들어오는 모든 요청을 핸들링해주면서 web.xml의 역할이 축소되었다. 
+
+
 
 
 #### `init` : 사용자가 요청값과 Model, View를 매칭해주는 역할을 한다.
@@ -125,6 +132,49 @@ public class ComponentScan {
 - response의 두 가지 기능은 1) html 보내기 , 2) 쿠키 저장하기? 인데 둘을 동시에 시행할 수 없다. 
 - 비동기화여야 여러값을 주고받을 수 있는데, 이때 사용하는 것이 AJAX이다.
 ```
+
+
+### [web.xml]
+> 경로를 저장해둔다.
+
+- `application-context.xml`과 `src`의 경로를 등록한다.
+
+- **web.xml 추가하는 법**
+- 처음 프로젝트 생성할 때 만들 수 있지만, 이미 프로젝트가 생성되었다면 아래 경로로 web.xml 파일을 추가할 수 있다.
+- `JAVA EE Tools - Generate Deployment Descriptor Stub` > `DispatcherServlet`경로 저장 > `application-context.xml`경로 저장 > `src` 경로 저장
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://java.sun.com/xml/ns/javaee" xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_3_0.xsd" id="WebApp_ID" version="3.0">
+  <display-name>OnLineStudy18_MVCFinal</display-name>
+  <servlet>
+    <servlet-name>dispatcher</servlet-name>
+    <servlet-class>com.sist.controller.DispatcherServlet</servlet-class>
+    <init-param>
+      <param-name>contextConfigLocation</param-name>
+      <param-value>C:\Users\채제분\git\online\OnLineStudy18_MVCFinal\WebContent\WEB-INF\application-context.xml</param-value>
+    </init-param>
+    <init-param>
+      <param-name>path</param-name>
+      <param-value>C:\Users\채제분\git\online\OnLineStudy18_MVCFinal\src</param-value>
+    </init-param>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>dispatcher</servlet-name>
+    <url-pattern>*.do</url-pattern>
+  </servlet-mapping>
+  <welcome-file-list>
+    <welcome-file>index.html</welcome-file>
+    <welcome-file>index.htm</welcome-file>
+    <welcome-file>index.jsp</welcome-file>
+    <welcome-file>default.html</welcome-file>
+    <welcome-file>default.htm</welcome-file>
+    <welcome-file>default.jsp</welcome-file>
+  </welcome-file-list>
+</web-app>
+```
+
+
 
 ### [RequestMapping] 어노테이션
 
