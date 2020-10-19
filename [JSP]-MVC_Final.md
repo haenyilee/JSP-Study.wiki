@@ -81,27 +81,59 @@ public class ComponentScan {
 
 
 ### [DispatcherServlet.java]
-> Servlet Container에서 HTTP프로토콜을 통해 들어오는 모든 요청을 프레젠테이션 계층의 제일앞에 둬서 중앙집중식으로 처리해주는 프론트 컨트롤러(Front Controller)이다.
-> Front Controller는 주로 서블릿 컨테이너의 제일 앞에서 서버로 들어오는 클라이언트의 모든 요청을 받아서 처리해주는 컨트롤러인데, MVC 구조에서 함께 사용되는 패턴이다.
+- Servlet Container에서 HTTP프로토콜을 통해 들어오는 모든 요청을 프레젠테이션 계층의 제일앞에 둬서 중앙집중식으로 처리해주는 프론트 컨트롤러(Front Controller)이다.
+  - Front Controller는 주로 서블릿 컨테이너의 제일 앞에서 서버로 들어오는 클라이언트의 모든 요청을 받아서 처리해주는 컨트롤러인데, MVC 구조에서 함께 사용되는 패턴이다.
 
 
 - **DispatcherServlet의 등장 배경**
-- DispatcherServlet이 등장함에 따라 web.xml의 역할의 축소가 가능해졌다.
-- 기존에는 모든 서블릿에 대해 URL 매핑을 활용하기 위해서 web.xml에 일일히 등록해주어야 했지만, dispatcher-servlet이 해당 어플리케이션으로 들어오는 모든 요청을 핸들링해주면서 web.xml의 역할이 축소되었다. 
+  - DispatcherServlet이 등장함에 따라 web.xml의 역할의 축소가 가능해졌다.
+  - 기존에는 모든 서블릿에 대해 URL 매핑을 활용하기 위해서 web.xml에 일일히 등록해주어야 했지만, dispatcher-servlet이 해당 어플리케이션으로 들어오는 모든 요청을 핸들링해주면서 web.xml의 역할이 축소되었다. 
 
 
 
 
-#### `init` : 사용자가 요청값과 Model, View를 매칭해주는 역할을 한다.
-- 수시로 변경되는 웹프로젝트의 경로는 web.xml에 등록해두고 값을 가져오는 것이 좋다. 
+#### **`init`**
+> 사용자가 요청값과 Model, View를 매칭해주는 역할을 한다.
 
-#### `service` 
+- `getInitParameter()`는 미리 web.xml에 지정해둔 파라미터의 값을 얻어온다. 
+  - 수시로 변경/추가되는 웹프로젝트의 경로는 web.xml에 등록해두고 값을 가져오는 것이 좋다. 
+  - xmlPath : contextConfigLocation에는 application-context.xml경로가 등록되어 있다. 
+  - path : path에는 src의 경로가 등록되어 있다. 
+
+- `DocumentBuilderFactory`는 new로 선언하지 않고 instance로 선언한다.
+ - 생성자 관리 때문이다. 
+
+- `newDocumentBuilder()`는 파서기를 생성한다. 
+
+- `Document doc=db.parse(new File(xmlPath));` : doc에 application-context.xml 내용을 담는다.
+
+- `Element root=doc.getDocumentElement();` : application-context.xml의 태그별로 내용을 담는다?
+
+- `NodeList list=root.getElementsByTagName("component-scan");` : application-context.xml의 component-scan 태그의 값을 읽는다.
+  - component-scan 태그에는 model 패키 지명이 등록되어 있다.
+
+- `ComponentScan com=new ComponentScan();` : ComponentScan 클래스를 호출한다.
+  - ComponentScan클래스에서는 model 패키지 내의 파일명을 list로 저장해두었다. 
+
+- `for(int i=0;i<list.getLength();i++)` : ComponentScan에 등록된 model 패키지의 갯수만큼 for문을 돌린다.
+
+- `Element cs=(Element)list.item(i);` : cs에는 각 model패키지가 하나씩 저장된다.
+
+- `String pack=cs.getAttribute("base-package");` : base-package= 뒤에 나오는 model 패키지명이 pack이라는 변수에 저장된다. 
+
+- `List<String> cList=com.fileConfig(pack, path);` : fileConfig() 함수에 model 패키지명(pack)과 src경로(path)를 매개변수로 넘겨주면 패키지내의 model클래스명이 cList에 담긴다. 
+
+- clsList에 model클래스명을 add한다. 
+
+
+
+#### **`service`**
 > 사용자의 요청 결과값을 View로 전달하는 역할을 한다.
+
 
 ```tip
 **실행순서**
 - cmd에 사용자 요청 uri를 받아서 리퀘스트 매핑의 value값과 일치하는지 확인한다.
-
 ```
 
 
