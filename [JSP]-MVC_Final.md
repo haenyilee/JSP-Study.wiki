@@ -101,13 +101,13 @@ public class ComponentScan {
   - path : path에는 src의 경로가 등록되어 있다. 
 
 - `DocumentBuilderFactory`는 new로 선언하지 않고 instance로 선언한다.
- - 생성자 관리 때문이다. 
+  - 생성자 관리 때문이다. 
 
 - `newDocumentBuilder()`는 파서기를 생성한다. 
 
 - `Document doc=db.parse(new File(xmlPath));` : doc에 application-context.xml 내용을 담는다.
 
-- `Element root=doc.getDocumentElement();` : application-context.xml의 태그별로 내용을 담는다?
+- `Element root=doc.getDocumentElement();` : application-context.xml의 태그별로 내용을 담는다.
 
 - `NodeList list=root.getElementsByTagName("component-scan");` : application-context.xml의 component-scan 태그의 값을 읽는다.
   - component-scan 태그에는 model 패키 지명이 등록되어 있다.
@@ -117,13 +117,13 @@ public class ComponentScan {
 
 - `for(int i=0;i<list.getLength();i++)` : ComponentScan에 등록된 model 패키지의 갯수만큼 for문을 돌린다.
 
-- `Element cs=(Element)list.item(i);` : cs에는 각 model패키지가 하나씩 저장된다.
+  - `Element cs=(Element)list.item(i);` : cs에는 각 model패키지가 하나씩 저장된다.
 
-- `String pack=cs.getAttribute("base-package");` : base-package= 뒤에 나오는 model 패키지명이 pack이라는 변수에 저장된다. 
+  - `String pack=cs.getAttribute("base-package");` : base-package= 뒤에 나오는 model 패키지명이 pack이라는 변수에 저장된다. 
 
-- `List<String> cList=com.fileConfig(pack, path);` : fileConfig() 함수에 model 패키지명(pack)과 src경로(path)를 매개변수로 넘겨주면 패키지내의 model클래스명이 cList에 담긴다. 
+  - `List<String> cList=com.fileConfig(pack, path);` : fileConfig() 함수에 model 패키지명(pack)과 src경로(path)를 매개변수로 넘겨주면 패키지내의 model클래스명이 cList에 담긴다. 
 
-- clsList에 model클래스명을 add한다. 
+  - clsList에 model클래스명을 add한다. 
 
 
 
